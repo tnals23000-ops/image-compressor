@@ -1,7 +1,7 @@
 {
   "config": {
-    "configFile": "C:\\Users\\USER\\AppData\\Local\\hermes\\cache\\scratch\\s002-imgpresso-build\\playwright.config.js",
-    "rootDir": "C:/Users/USER/AppData/Local/hermes/cache/scratch/s002-imgpresso-build/tests/browser",
+    "configFile": "/workspace/work/image-compressor/playwright.config.js",
+    "rootDir": "/workspace/work/image-compressor/tests/browser",
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
@@ -16,7 +16,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/USER/AppData/Local/hermes/cache/scratch/s002-imgpresso-build/test-results",
+        "outputDir": "/workspace/work/image-compressor/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -24,7 +24,7 @@
         },
         "id": "desktop-chromium",
         "name": "desktop-chromium",
-        "testDir": "C:/Users/USER/AppData/Local/hermes/cache/scratch/s002-imgpresso-build/tests/browser",
+        "testDir": "/workspace/work/image-compressor/tests/browser",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -32,7 +32,7 @@
         "timeout": 60000
       },
       {
-        "outputDir": "C:/Users/USER/AppData/Local/hermes/cache/scratch/s002-imgpresso-build/test-results",
+        "outputDir": "/workspace/work/image-compressor/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -40,7 +40,7 @@
         },
         "id": "mobile-390-chromium",
         "name": "mobile-390-chromium",
-        "testDir": "C:/Users/USER/AppData/Local/hermes/cache/scratch/s002-imgpresso-build/tests/browser",
+        "testDir": "/workspace/work/image-compressor/tests/browser",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -74,7 +74,7 @@
     "workers": 1,
     "webServer": {
       "command": "npm start",
-      "url": "http://127.0.0.1:4187",
+      "url": "http://127.0.0.1:4197",
       "reuseExistingServer": false
     }
   },
@@ -101,12 +101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2653,
+                  "duration": 7360,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:58:21.238Z",
+                  "startTime": "2026-11-30T13:51:47.107Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -135,12 +135,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2289,
+                  "duration": 7133,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:58:24.064Z",
+                  "startTime": "2026-11-30T13:51:54.995Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -169,12 +169,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3007,
+                  "duration": 7458,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:58:26.366Z",
+                  "startTime": "2026-11-30T13:52:02.143Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -203,12 +203,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1992,
+                  "duration": 6864,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:58:29.386Z",
+                  "startTime": "2026-11-30T13:52:09.613Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -237,12 +237,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2773,
+                  "duration": 5504,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:09.417Z",
+                  "startTime": "2026-11-30T13:53:44.885Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -271,12 +271,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2153,
+                  "duration": 4125,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:12.348Z",
+                  "startTime": "2026-11-30T13:53:50.932Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -305,12 +305,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2988,
+                  "duration": 5063,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:14.514Z",
+                  "startTime": "2026-11-30T13:53:55.067Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -339,12 +339,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1915,
+                  "duration": 4035,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:17.516Z",
+                  "startTime": "2026-11-30T13:54:00.143Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -355,6 +355,286 @@
           "id": "a510cc93a867214a2ea0-b2cd607c21310d17b43b",
           "file": "app.spec.js",
           "line": 52,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "i18n-format.spec.js",
+      "file": "i18n-format.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "first visit is Korean and Helvetica; English toggle shows a plain & with no entity text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:52:16.555Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-04d068d757c457757bb7",
+          "file": "i18n-format.spec.js",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "PNG and WebP sources compress to a JPEG at or below the limit with pixels kept",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:52:20.681Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-8724937173248574f27f",
+          "file": "i18n-format.spec.js",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "a small PNG is re-encoded to JPEG instead of being served as .jpg with PNG bytes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:52:31.233Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-5a7bc7b466aaf7cf9356",
+          "file": "i18n-format.spec.js",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "undecodable HEIC and unsupported files get specific guidance, never a silent failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:52:36.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-472a6d382f486397bc63",
+          "file": "i18n-format.spec.js",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "first visit is Korean and Helvetica; English toggle shows a plain & with no entity text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:54:04.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-0dcc7374d31eb7cd1453",
+          "file": "i18n-format.spec.js",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "PNG and WebP sources compress to a JPEG at or below the limit with pixels kept",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7994,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:54:06.055Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-0d9f9c1e01e7f0faf70d",
+          "file": "i18n-format.spec.js",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "a small PNG is re-encoded to JPEG instead of being served as .jpg with PNG bytes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:54:14.118Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-d145c4c4403e495e6fd3",
+          "file": "i18n-format.spec.js",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "undecodable HEIC and unsupported files get specific guidance, never a silent failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1502,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T13:54:16.500Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a40928a473a8525e9bcd-156f8a459f939b75c378",
+          "file": "i18n-format.spec.js",
+          "line": 103,
           "column": 1
         }
       ]
@@ -381,16 +661,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 32218,
+                  "duration": 40190,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "{\"project\":\"desktop-chromium\",\"tasks\":20,\"verified\":20,\"p95Ms\":302.52410000000236}\n"
+                      "text": "{\"project\":\"desktop-chromium\",\"tasks\":20,\"verified\":20,\"p95Ms\":577.8430290000033}\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:58:31.426Z",
+                  "startTime": "2026-11-30T13:52:38.995Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -419,12 +699,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2187,
+                  "duration": 8305,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:03.655Z",
+                  "startTime": "2026-11-30T13:53:19.198Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -453,12 +733,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1563,
+                  "duration": 5912,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:05.855Z",
+                  "startTime": "2026-11-30T13:53:27.514Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -468,7 +748,7 @@
           ],
           "id": "ae03d26de3effc210ade-84416b8ea72c2319df28",
           "file": "verification.spec.js",
-          "line": 103,
+          "line": 106,
           "column": 1
         },
         {
@@ -487,12 +767,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 637,
+                  "duration": 4172,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:07.429Z",
+                  "startTime": "2026-11-30T13:53:33.434Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -502,7 +782,7 @@
           ],
           "id": "ae03d26de3effc210ade-5024bc262dbb689463ed",
           "file": "verification.spec.js",
-          "line": 109,
+          "line": 112,
           "column": 1
         },
         {
@@ -521,16 +801,16 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 32642,
+                  "duration": 33685,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "{\"project\":\"mobile-390-chromium\",\"tasks\":20,\"verified\":20,\"p95Ms\":478.41430000000037}\n"
+                      "text": "{\"project\":\"mobile-390-chromium\",\"tasks\":20,\"verified\":20,\"p95Ms\":512.0613599999997}\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:19.468Z",
+                  "startTime": "2026-11-30T13:54:18.213Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -559,12 +839,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1973,
+                  "duration": 5315,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:52.133Z",
+                  "startTime": "2026-11-30T13:54:51.910Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -593,12 +873,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1569,
+                  "duration": 4510,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:54.122Z",
+                  "startTime": "2026-11-30T13:54:57.233Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -608,7 +888,7 @@
           ],
           "id": "ae03d26de3effc210ade-93d63946e8a012d433e8",
           "file": "verification.spec.js",
-          "line": 103,
+          "line": 106,
           "column": 1
         },
         {
@@ -627,12 +907,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 713,
+                  "duration": 2752,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T10:59:55.701Z",
+                  "startTime": "2026-11-30T13:55:01.751Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -642,7 +922,7 @@
           ],
           "id": "ae03d26de3effc210ade-776d6cf056713e270983",
           "file": "verification.spec.js",
-          "line": 109,
+          "line": 112,
           "column": 1
         }
       ]
@@ -650,9 +930,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T10:58:19.081Z",
-    "duration": 98086.744,
-    "expected": 16,
+    "startTime": "2026-11-30T13:51:44.074Z",
+    "duration": 205072.07299999997,
+    "expected": 24,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

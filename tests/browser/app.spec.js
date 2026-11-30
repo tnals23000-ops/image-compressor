@@ -32,7 +32,7 @@ async function image(page,w=600,h=400,seed=19) {
 async function select(page,buffer,name='synthetic-private-name.jpg') {await page.locator('#file').setInputFiles({name,mimeType:'image/jpeg',buffer});await expect(page.locator('#compress')).toBeEnabled();}
 async function download(page) {const wait=page.waitForEvent('download');await page.locator('#download').click();const d=await wait; return readFile(await d.path());}
 test('valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit',async({page})=>{
- await page.goto('/?qa=1');
+ await page.goto('/?qa=1');await page.locator('#language').click();
  await expect(page.locator('#file')).toHaveCount(1);
  const input=await image(page);
  await select(page,input);await page.locator('#compress').click();
@@ -51,7 +51,7 @@ test('back-forward cache restore clears released photo resources safely',async({
 });
 test('resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers',async({page})=>{
  await page.addInitScript(()=>{window.__reducedDraws=0;const draw=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(...args){if(this.canvas.width<600||this.canvas.height<400)window.__reducedDraws++;return draw.apply(this,args);};});
- await page.goto('/?qa=1');await select(page,await image(page));await page.locator('[data-kb="50"]').click();await page.locator('#compress').click();await expect(page.locator('#resize-offer')).toBeVisible();
+ await page.goto('/?qa=1');await page.locator('#language').click();await select(page,await image(page));await page.locator('[data-kb="50"]').click();await page.locator('#compress').click();await expect(page.locator('#resize-offer')).toBeVisible();
  await page.locator('#decline-resize').click();await expect(page.locator('#resize-offer')).toBeHidden();await expect(page.locator('#download')).toBeDisabled();expect(await page.evaluate(()=>window.__reducedDraws)).toBe(0);
  await page.locator('[data-kb="100"]').click();
  await page.evaluate(()=>{const encode=HTMLCanvasElement.prototype.toBlob;let first=true;HTMLCanvasElement.prototype.toBlob=function(callback,...args){if(first){first=false;callback(null);return;}return encode.call(this,callback,...args);};});

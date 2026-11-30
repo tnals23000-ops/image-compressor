@@ -25,7 +25,7 @@ test('20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, n
   URL.createObjectURL=function(blob){const value=create.call(URL,blob);window.__qaURLs.push(value);return value;};
   URL.revokeObjectURL=function(value){window.__qaURLs=window.__qaURLs.filter(u=>u!==value);return revoke.call(URL,value);};
  });
- await page.goto('/?qa=1');
+ await page.goto('/?qa=1');await page.locator('#language').click();
  const dir=`qa/${testInfo.project.name}`;await mkdir(`${dir}/downloads`,{recursive:true});
  await page.screenshot({path:`${dir}/empty.png`,fullPage:true});
  const rows=[];
@@ -81,10 +81,13 @@ test('20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, n
 
 test('errors, target boundaries, language, original metadata and keyboard recovery',async({page})=>{
  await page.goto('/?qa=1');
- const unsupported=Buffer.from([137,80,78,71,13,10,26,10]);
+ await expect(page.locator('html')).toHaveAttribute('lang','ko');await expect(page.locator('#compress')).toContainText('압축하기');
+ await page.locator('#language').click();await expect(page.locator('html')).toHaveAttribute('lang','en');
+ const pdf=Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\n');
+ const png=Buffer.from([137,80,78,71,13,10,26,10]);
  const corrupt=Buffer.from([255,216,255,192,0,17,8,0,100,0,200,3,1,17,0,2,17,0,3,17,0,255,217]);
  const pixels=Buffer.from(corrupt);pixels[7]=15;pixels[8]=160;pixels[9]=19;pixels[10]=137;
- const cases=[{buffer:unsupported,error:'Only JPEG'}, {buffer:corrupt,error:'cannot be decoded'}, {buffer:pixels,error:'20 megapixels'}, {buffer:Buffer.alloc(10000001),error:'over 10MB'}];
+ const cases=[{buffer:pdf,error:'Only JPEG'}, {buffer:png,error:'cannot be decoded'}, {buffer:corrupt,error:'cannot be decoded'}, {buffer:pixels,error:'20 megapixels'}, {buffer:Buffer.alloc(10000001),error:'over 10MB'}];
  for(const {buffer,error} of cases){
   await page.locator('#file').setInputFiles({name:'sensitive-name.jpg',mimeType:'image/jpeg',buffer});
   await expect(page.locator('#error')).toContainText(error);await expect(page.locator('#compress')).toBeDisabled();await expect(page.locator('#download')).toBeDisabled();

@@ -1,27 +1,31 @@
 
-> s002-framefit@0.1.0 test:browser
-> playwright test
+Running 24 tests using 1 worker
 
+  ✓   1 [desktop-chromium] › tests/browser/app.spec.js:6:1 › retries retain first target and duplicate clicks do not duplicate task starts (7.4s)
+  ✓   2 [desktop-chromium] › tests/browser/app.spec.js:34:1 › valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit (7.1s)
+  ✓   3 [desktop-chromium] › tests/browser/app.spec.js:46:1 › back-forward cache restore clears released photo resources safely (7.5s)
+  ✓   4 [desktop-chromium] › tests/browser/app.spec.js:52:1 › resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers (6.9s)
+  ✓   5 [desktop-chromium] › tests/browser/i18n-format.spec.js:42:1 › first visit is Korean and Helvetica; English toggle shows a plain & with no entity text (4.1s)
+  ✓   6 [desktop-chromium] › tests/browser/i18n-format.spec.js:65:1 › PNG and WebP sources compress to a JPEG at or below the limit with pixels kept (10.5s)
+  ✓   7 [desktop-chromium] › tests/browser/i18n-format.spec.js:84:1 › a small PNG is re-encoded to JPEG instead of being served as .jpg with PNG bytes (5.2s)
+  ✓   8 [desktop-chromium] › tests/browser/i18n-format.spec.js:103:1 › undecodable HEIC and unsupported files get specific guidance, never a silent failure (2.4s)
+{"project":"desktop-chromium","tasks":20,"verified":20,"p95Ms":577.8430290000033}
+  ✓   9 [desktop-chromium] › tests/browser/verification.spec.js:15:1 › 20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, network and measured timings (40.2s)
+  ✓  10 [desktop-chromium] › tests/browser/verification.spec.js:82:1 › errors, target boundaries, language, original metadata and keyboard recovery (8.3s)
+  ✓  11 [desktop-chromium] › tests/browser/verification.spec.js:106:1 › exact 10MB byte boundary is accepted and recompressed, not rejected as oversize (5.9s)
+  ✓  12 [desktop-chromium] › tests/browser/verification.spec.js:112:1 › normal mode has no QA event store or external network requests (4.2s)
+  ✓  13 [mobile-390-chromium] › tests/browser/app.spec.js:6:1 › retries retain first target and duplicate clicks do not duplicate task starts (5.5s)
+  ✓  14 [mobile-390-chromium] › tests/browser/app.spec.js:34:1 › valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit (4.1s)
+  ✓  15 [mobile-390-chromium] › tests/browser/app.spec.js:46:1 › back-forward cache restore clears released photo resources safely (5.1s)
+  ✓  16 [mobile-390-chromium] › tests/browser/app.spec.js:52:1 › resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers (4.0s)
+  ✓  17 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:42:1 › first visit is Korean and Helvetica; English toggle shows a plain & with no entity text (1.8s)
+  ✓  18 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:65:1 › PNG and WebP sources compress to a JPEG at or below the limit with pixels kept (8.0s)
+  ✓  19 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:84:1 › a small PNG is re-encoded to JPEG instead of being served as .jpg with PNG bytes (2.4s)
+  ✓  20 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:103:1 › undecodable HEIC and unsupported files get specific guidance, never a silent failure (1.5s)
+{"project":"mobile-390-chromium","tasks":20,"verified":20,"p95Ms":512.0613599999997}
+  ✓  21 [mobile-390-chromium] › tests/browser/verification.spec.js:15:1 › 20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, network and measured timings (33.7s)
+  ✓  22 [mobile-390-chromium] › tests/browser/verification.spec.js:82:1 › errors, target boundaries, language, original metadata and keyboard recovery (5.3s)
+  ✓  23 [mobile-390-chromium] › tests/browser/verification.spec.js:106:1 › exact 10MB byte boundary is accepted and recompressed, not rejected as oversize (4.5s)
+  ✓  24 [mobile-390-chromium] › tests/browser/verification.spec.js:112:1 › normal mode has no QA event store or external network requests (2.8s)
 
-Running 16 tests using 1 worker
-
-  ok  1 [desktop-chromium] › tests\browser\app.spec.js:6:1 › retries retain first target and duplicate clicks do not duplicate task starts (3.5s)
-  ok  2 [desktop-chromium] › tests\browser\app.spec.js:34:1 › valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit (1.5s)
-  ok  3 [desktop-chromium] › tests\browser\app.spec.js:46:1 › back-forward cache restore clears released photo resources safely (2.0s)
-  ok  4 [desktop-chromium] › tests\browser\app.spec.js:52:1 › resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers (1.5s)
-{"project":"desktop-chromium","tasks":20,"verified":20,"p95Ms":349.2654000000002}
-  ok  5 [desktop-chromium] › tests\browser\verification.spec.js:15:1 › 20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, network and measured timings (25.3s)
-  ok  6 [desktop-chromium] › tests\browser\verification.spec.js:82:1 › errors, target boundaries, language, original metadata and keyboard recovery (1.9s)
-  ok  7 [desktop-chromium] › tests\browser\verification.spec.js:103:1 › exact 10MB byte boundary is accepted and recompressed, not rejected as oversize (1.6s)
-  ok  8 [desktop-chromium] › tests\browser\verification.spec.js:109:1 › normal mode has no QA event store or external network requests (482ms)
-  ok  9 [mobile-390-chromium] › tests\browser\app.spec.js:6:1 › retries retain first target and duplicate clicks do not duplicate task starts (2.6s)
-  ok 10 [mobile-390-chromium] › tests\browser\app.spec.js:34:1 › valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit (1.6s)
-  ok 11 [mobile-390-chromium] › tests\browser\app.spec.js:46:1 › back-forward cache restore clears released photo resources safely (2.1s)
-  ok 12 [mobile-390-chromium] › tests\browser\app.spec.js:52:1 › resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers (1.5s)
-{"project":"mobile-390-chromium","tasks":20,"verified":20,"p95Ms":377.6359999999986}
-  ok 13 [mobile-390-chromium] › tests\browser\verification.spec.js:15:1 › 20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, network and measured timings (25.9s)
-  ok 14 [mobile-390-chromium] › tests\browser\verification.spec.js:82:1 › errors, target boundaries, language, original metadata and keyboard recovery (1.7s)
-  ok 15 [mobile-390-chromium] › tests\browser\verification.spec.js:103:1 › exact 10MB byte boundary is accepted and recompressed, not rejected as oversize (1.6s)
-  ok 16 [mobile-390-chromium] › tests\browser\verification.spec.js:109:1 › normal mode has no QA event store or external network requests (614ms)
-
-  16 passed (1.3m)
+  24 passed (3.4m)

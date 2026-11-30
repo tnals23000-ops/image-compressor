@@ -1,6 +1,6 @@
-# FrameFit · S002 target-size JPEG compressor
+# FrameFit · S002 target-size photo compressor
 
-An original, local-first tool for making a single JPEG fit a file-size limit. English by default, with a Korean toggle. **PR candidate; not publicly deployed or fully launch-validated.**
+An original, local-first tool for making one photo fit a file-size limit, saved as JPEG. Korean by default, with an English toggle. **Ad-free functional preview; not fully launch-validated.**
 
 ## Run locally
 
@@ -15,13 +15,13 @@ Open `http://127.0.0.1:4173`. Stop with Ctrl+C. The bundled server binds loopbac
 
 ## What it does
 
-- One JPEG/JPG up to **10,000,000 bytes and 20,000,000 pixels**; sniffed JPEG markers and real browser decoding, not just a file extension.
+- One JPEG/JPG, PNG or WebP up to **10,000,000 bytes and 20,000,000 pixels**; format is sniffed from header bytes (not the extension) and then really decoded. HEIC/HEIF is attempted only when the browser can decode it; otherwise the user gets iPhone format guidance.
 - 50 / 100 / 200KB presets, default 100KB; custom whole-number 10–1000KB. **1KB = 1,000 bytes**. Aim at or below the limit, not exact padding.
 - Apply orientation, then search JPEG quality at the same displayed dimensions. Quality floor 0.35, ceiling 0.95, eight bounded search steps. Browser encoders may differ.
 - If quality alone cannot fit, display a proposed aspect-ratio-preserving size. A smaller Canvas is created **only after explicit acceptance**. Further reduction, if necessary, requires another acceptance.
 - Exact before/after bytes, KB, dimensions, savings and pixel-dimension-change notice; only validated output can be downloaded.
-- Already-small original is saved unchanged **with its metadata retained**. Re-encoded output does not copy original EXIF. Compression is lossy; inspect faces/text and the destination’s requirements yourself.
-- No PNG, HEIC, PDF, batching, ZIP, cropping, AI, server uploads, ads or live analytics.
+- An already-small **JPEG** original is saved unchanged **with its metadata retained**. PNG/WebP are always re-encoded to JPEG (transparent areas become white); re-encoded output does not copy original EXIF. Compression is lossy; inspect faces/text and the destination’s requirements yourself.
+- No PDF/GIF or other formats, batching, ZIP, cropping, AI, server uploads, ads or live analytics. Output is always JPEG at or below the target bytes.
 
 ## Verify
 

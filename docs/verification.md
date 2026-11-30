@@ -1,5 +1,18 @@
 # S002 local verification · 2026-11-30
 
+## 0.2.0 변경 재검증 · 2026-11-30 (이슈 #5)
+
+- 실행 환경: Linux 샌드박스(Debian bookworm 라이브러리 추출본), Node 22.14.0, Playwright 1.58.2, Chromium **145.0.7632.6**. 데스크톱 1440×1000, 모바일 **390×844 에뮬레이션**. 이번 실행도 실제 Android/iOS 기기는 아니다.
+- `npm test` **6/6 통과**(새 포맷·PNG 픽셀 테스트 2건은 구현 전 실패 확인). `npm run check` exit 0. `npm run test:browser` **24/24 통과, 실패 0**(뷰포트당 12건, 3.7분). 로그: [unit.log](../qa/unit.log), [check.log](../qa/check.log), [browser.log](../qa/browser.log), 기계 판독 [results.json](../qa/results.json).
+- 새 브라우저 스펙 [`i18n-format.spec.js`](../tests/browser/i18n-format.spec.js) 4건×2 뷰포트:
+  - 첫 진입이 `lang=ko`·한국어 제목·`English` 토글·한국어 빈 상태이고, `body`·`h1`·`#proposed`의 계산된 `font-family`가 Helvetica 계열(Georgia 없음)임을 확인.
+  - 영어 전환 시 빈 상태의 `textContent`가 정확히 `Your before & after will appear here.`이며 `&amp;`가 남지 않음.
+  - 600×400 PNG·WebP를 100KB 목표로 압축해 내려받은 파일이 JPEG(FF D8 FF)·≤100,000바이트·600×400이고 파일명이 `.jpg`임을 디스크에서 확인.
+  - 160×160 투명 PNG는 PNG 바이트가 `.jpg`로 나가지 않고 JPEG로 재인코딩되며, 투명 영역이 검정이 아닌 흰색으로 합성됨(모서리 RGB > 230). `download_attempt.primary_eligible`도 true.
+  - 디코딩 불가 HEIC는 `heic`, PDF는 `unsupported` 오류 코드로 남고 각각 HEIC 안내·지원 형식 안내가 표시됨.
+- 기존 20개 JPEG 매트릭스는 두 뷰포트 모두 **20/20** 유지(실제 저장 바이트·픽셀·EXIF·방향 검사). 로컬 클릭→결과 p95: 데스크톱 577.8ms, 390px 에뮬레이션 512.1ms. 이 샌드박스 실행값이며 생산·실기기 p95가 아니다.
+- **미검증**: Chromium에는 HEIC 디코더가 없어 HEIC **성공** 경로는 시험하지 못했다. Safari의 `<img>` 폴백도 코드 경로만 존재하며 실제 iPhone 확인이 필요하다. 실사진 얼굴·글자 가독성, 물리 Android/iOS, 사용자 관찰도 그대로 미완료다.
+
 ## Observed final execution
 
 - Windows 11, Node 24.19.0, Playwright 1.58.2, Chromium 145.0.7632.6. Desktop viewport 1440×1000; mobile emulation 390×844. Neither physical Android nor iOS Safari was tested.

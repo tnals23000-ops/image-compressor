@@ -18,6 +18,31 @@ test('JPEG header validates real markers and caps pixels before decode', () => {
  const huge=jpeg.slice(); huge[7]=19; huge[8]=136; huge[9]=19; huge[10]=136;
  assert.throws(()=>core.jpegDimensions(huge),/pixels/);
 });
+test('format detection accepts JPEG, PNG, WebP and HEIC by magic bytes, not file extension', () => {
+ assert.equal(typeof core.detectFormat,'function','format detection feature is missing');
+ const ascii=text=>Uint8Array.from(text,character=>character.charCodeAt(0));
+ const jpeg=Uint8Array.from([255,216,255,192,0,17,8,0,100,0,200,3,1,17,0,2,17,0,3,17,0,255,217]);
+ assert.equal(core.detectFormat(jpeg),'jpeg');
+ const png=Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,1,44,0,0,0,200]);
+ assert.equal(core.detectFormat(png),'png');
+ const webp=Uint8Array.from([...ascii('RIFF'),12,0,0,0,...ascii('WEBPVP8 ')]);
+ assert.equal(core.detectFormat(webp),'webp');
+ const heic=Uint8Array.from([0,0,0,24,...ascii('ftypheic'),0,0,0,0]);
+ assert.equal(core.detectFormat(heic),'heic');
+ const heif=Uint8Array.from([0,0,0,24,...ascii('ftypmif1'),0,0,0,0]);
+ assert.equal(core.detectFormat(heif),'heic');
+ assert.equal(core.detectFormat(ascii('%PDF-1.7')),'unknown');
+ assert.equal(core.detectFormat(Uint8Array.from([71,73,70,56,57,97,1,0,0,0,0,0])),'unknown');
+ assert.equal(core.detectFormat(new Uint8Array(0)),'unknown');
+});
+test('PNG dimensions are read from IHDR before decode and the pixel cap applies', () => {
+ assert.equal(typeof core.pngDimensions,'function','PNG dimension check is missing');
+ const png=Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,1,44,0,0,0,200]);
+ assert.deepEqual(core.pngDimensions(png),{width:300,height:200});
+ const huge=png.slice();huge[16]=1;huge[17]=0x40;huge[18]=0;huge[19]=1;
+ assert.throws(()=>core.pngDimensions(huge),/pixels/);
+ assert.throws(()=>core.pngDimensions(png.slice(0,20)),/corrupt/);
+});
 test('analytics no-op and a failing adapter cannot break the task',()=>{
  assert.doesNotThrow(()=>createAnalytics()('task_start',{filename:'must not collect'}));
  assert.doesNotThrow(()=>createAnalytics(()=>{throw new Error('blocked');})('task_start'));
