@@ -1,0 +1,344 @@
+{
+  "project": "mobile-390-chromium",
+  "browserVersion": "145.0.7632.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fixtureKind": "synthetic; no real faces or target users",
+  "tasks": 20,
+  "verified": 20,
+  "primaryEligibleTasks": 17,
+  "p95Ms": 377.6359999999986,
+  "timingDefinition": "click Compress to verified result UI, including automated explicit resize accepts; local QA only, not production p95",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/?qa=1",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/style.css",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/app.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/core.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/i18n.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/analytics.js",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "errors": [],
+  "rows": [
+    {
+      "id": "landscape-1",
+      "targetKB": 50,
+      "inputBytes": 233271,
+      "outputBytes": 49505,
+      "width": 441,
+      "height": 294,
+      "accepted": [
+        {
+          "width": 441,
+          "height": 294
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 377.6359999999986,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "landscape-2",
+      "targetKB": 100,
+      "inputBytes": 233336,
+      "outputBytes": 99707,
+      "width": 600,
+      "height": 400,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 199.54979999999887,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "landscape-3",
+      "targetKB": 200,
+      "inputBytes": 233289,
+      "outputBytes": 191355,
+      "width": 600,
+      "height": 400,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 195.27019999999902,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "landscape-4",
+      "targetKB": 50,
+      "inputBytes": 233281,
+      "outputBytes": 49301,
+      "width": 441,
+      "height": 294,
+      "accepted": [
+        {
+          "width": 441,
+          "height": 294
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 247.91749999999956,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "landscape-5",
+      "targetKB": 100,
+      "inputBytes": 233605,
+      "outputBytes": 99907,
+      "width": 600,
+      "height": 400,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 191.78970000000118,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "landscape-6",
+      "targetKB": 200,
+      "inputBytes": 233293,
+      "outputBytes": 199897,
+      "width": 600,
+      "height": 400,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 184.52170000000115,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "portrait-1",
+      "targetKB": 50,
+      "inputBytes": 233673,
+      "outputBytes": 49223,
+      "width": 293,
+      "height": 440,
+      "accepted": [
+        {
+          "width": 293,
+          "height": 440
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 353.34660000000076,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "portrait-2",
+      "targetKB": 100,
+      "inputBytes": 233901,
+      "outputBytes": 98835,
+      "width": 400,
+      "height": 600,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 160.6408999999985,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "portrait-3",
+      "targetKB": 200,
+      "inputBytes": 233467,
+      "outputBytes": 191436,
+      "width": 400,
+      "height": 600,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 170.00760000000082,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "portrait-4",
+      "targetKB": 50,
+      "inputBytes": 233726,
+      "outputBytes": 49420,
+      "width": 293,
+      "height": 440,
+      "accepted": [
+        {
+          "width": 293,
+          "height": 440
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 335.6974999999984,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "portrait-5",
+      "targetKB": 100,
+      "inputBytes": 233678,
+      "outputBytes": 99846,
+      "width": 400,
+      "height": 600,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 194.1948999999986,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "high-detail-1",
+      "targetKB": 50,
+      "inputBytes": 587013,
+      "outputBytes": 48865,
+      "width": 447,
+      "height": 298,
+      "accepted": [
+        {
+          "width": 447,
+          "height": 298
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 349.7595000000001,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "high-detail-2",
+      "targetKB": 100,
+      "inputBytes": 586746,
+      "outputBytes": 98806,
+      "width": 631,
+      "height": 421,
+      "accepted": [
+        {
+          "width": 631,
+          "height": 421
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 360.0662999999986,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "high-detail-3",
+      "targetKB": 200,
+      "inputBytes": 587131,
+      "outputBytes": 197933,
+      "width": 960,
+      "height": 640,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 191.1912999999986,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "high-detail-4",
+      "targetKB": 50,
+      "inputBytes": 587408,
+      "outputBytes": 48768,
+      "width": 447,
+      "height": 298,
+      "accepted": [
+        {
+          "width": 447,
+          "height": 298
+        }
+      ],
+      "originalUnchanged": false,
+      "elapsedMs": 360.4844000000012,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "tiny",
+      "targetKB": 50,
+      "inputBytes": 10557,
+      "outputBytes": 10557,
+      "width": 120,
+      "height": 80,
+      "accepted": [],
+      "originalUnchanged": true,
+      "elapsedMs": 67.54320000000007,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "small-original",
+      "targetKB": 100,
+      "inputBytes": 3686,
+      "outputBytes": 3686,
+      "width": 200,
+      "height": 150,
+      "accepted": [],
+      "originalUnchanged": true,
+      "elapsedMs": 66.86699999999837,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "exif-rotated",
+      "targetKB": 100,
+      "inputBytes": 233427,
+      "outputBytes": 99356,
+      "width": 400,
+      "height": 600,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 187.77620000000024,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "exif-original",
+      "targetKB": 50,
+      "inputBytes": 10622,
+      "outputBytes": 10622,
+      "width": 80,
+      "height": 120,
+      "accepted": [],
+      "originalUnchanged": true,
+      "elapsedMs": 71.66240000000107,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "20mp-boundary",
+      "targetKB": 200,
+      "inputBytes": 352280,
+      "outputBytes": 185135,
+      "width": 5000,
+      "height": 4000,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 1315.964199999995,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    }
+  ]
+}

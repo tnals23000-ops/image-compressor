@@ -1,0 +1,16 @@
+
+> s002-framefit@0.1.0 test
+> node --test tests/core.test.mjs
+
+✔ target is decimal KB and bounded integer, not KiB or free text (1.6618ms)
+✔ JPEG header validates real markers and caps pixels before decode (1.0919ms)
+✔ analytics no-op and a failing adapter cannot break the task (0.4029ms)
+✔ analytics permits only known events and bounded fields, no filenames or EXIF (0.2369ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.1323
