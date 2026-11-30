@@ -2,8 +2,9 @@ import {test,expect} from '@playwright/test';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {jpegDimensions} from '../../src/core.js';
+import {dismissSaveModal} from './helpers.mjs';
 const manifest=JSON.parse(await readFile(new URL('../fixtures/manifest.json',import.meta.url),'utf8'));
-async function takeDownload(page){const waiting=page.waitForEvent('download');await page.locator('#download').click();const d=await waiting;return readFile(await d.path());}
+async function takeDownload(page){const waiting=page.waitForEvent('download');await page.locator('#download').click();const d=await waiting;const bytes=await readFile(await d.path());await dismissSaveModal(page);return bytes;}
 async function inspectJPEG(page,bytes){
  return page.evaluate(async data=>{
   const bitmap=await createImageBitmap(new Blob([new Uint8Array(data)],{type:'image/jpeg'}));

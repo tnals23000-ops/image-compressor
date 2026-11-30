@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {jpegDimensions} from '../../src/core.js';
+import {dismissSaveModal} from './helpers.mjs';
 function events(page){return page.evaluate(()=>window.__framefitQA?.events||[]);}
 test('retries retain first target and duplicate clicks do not duplicate task starts',async({page})=>{
  await page.goto('/?qa=1'); await select(page,await image(page));
@@ -30,7 +31,8 @@ async function image(page,w=600,h=400,seed=19) {
  },{w,h,seed}));
 }
 async function select(page,buffer,name='synthetic-private-name.jpg') {await page.locator('#file').setInputFiles({name,mimeType:'image/jpeg',buffer});await expect(page.locator('#compress')).toBeEnabled();}
-async function download(page) {const wait=page.waitForEvent('download');await page.locator('#download').click();const d=await wait; return readFile(await d.path());}
+// A mobile environment also opens the save-preview modal (#7); close it before the next step.
+async function download(page) {const wait=page.waitForEvent('download');await page.locator('#download').click();const d=await wait;const bytes=await readFile(await d.path());await dismissSaveModal(page);return bytes;}
 test('valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit',async({page})=>{
  await page.goto('/?qa=1');await page.locator('#language').click();
  await expect(page.locator('#file')).toHaveCount(1);
