@@ -72,7 +72,7 @@ test('20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, n
  await page.locator('#reset').click();expect(await page.evaluate(()=>window.__qaURLs)).toEqual([]);
  expect(errors).toEqual([]);
  const allowedPaths=new Set(['/','/src/style.css','/src/app.js','/src/core.js','/src/i18n.js','/src/analytics.js','/favicon.ico']);
- for(const request of requests){const u=new URL(request.url);expect(u.origin).toBe('http://127.0.0.1:4173');expect(allowedPaths.has(u.pathname)).toBe(true);expect(request.method).toBe('GET');expect(request.body).toBeNull();expect(request.url).not.toContain('private-');}
+ for(const request of requests){const u=new URL(request.url);expect(u.origin).toBe(`http://127.0.0.1:${process.env.PORT || 4173}`);expect(allowedPaths.has(u.pathname)).toBe(true);expect(request.method).toBe('GET');expect(request.body).toBeNull();expect(request.url).not.toContain('private-');}
  const sorted=rows.map(r=>r.elapsedMs).sort((a,b)=>a-b);const p95Ms=sorted[Math.ceil(sorted.length*.95)-1];
  const report={project:testInfo.project.name,browserVersion:browser.version(),viewport:page.viewportSize(),fixtureKind:'synthetic; no real faces or target users',tasks:rows.length,verified:rows.filter(r=>r.verified).length,primaryEligibleTasks:rows.filter(r=>!r.originalUnchanged).length,p95Ms,timingDefinition:'click Compress to verified result UI, including automated explicit resize accepts; local QA only, not production p95',requests,errors,rows};
  await writeFile(`${dir}/tasks.json`,JSON.stringify(report,null,2)+'\n');
@@ -110,5 +110,5 @@ test('normal mode has no QA event store or external network requests',async({pag
  const requests=[];page.on('request',r=>requests.push(r.url()));await page.goto('/');
  await page.locator('#file').setInputFiles('tests/fixtures/landscape-2.jpg');await expect(page.locator('#compress')).toBeEnabled();await page.locator('#compress').click();await expect(page.locator('#download')).toBeEnabled();await takeDownload(page);
  expect(await page.evaluate(()=>typeof window.__framefitQA)).toBe('undefined');
- expect(requests.every(u=>u.startsWith('http://127.0.0.1:4173/')||u.startsWith('blob:'))).toBe(true);
+ expect(requests.every(u=>u.startsWith(`http://127.0.0.1:${process.env.PORT || 4173}/`)||u.startsWith('blob:'))).toBe(true);
 });
