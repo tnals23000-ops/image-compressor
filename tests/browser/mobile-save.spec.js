@@ -14,25 +14,23 @@ async function ready(page){
  await expect(page.locator('#download')).toBeEnabled();
 }
 
-// Records share calls, proves the call happened inside the click task (before any
-// microtask drained: no `await`/async callback between the click and navigator.share),
-// and returns a resolved promise like a completed share.
+// Records share calls, proves the call happened inside the click handler's own call stack
+// (a window bubble listener runs only after that handler returns, so a share fired from an
+// `await` would be recorded after it), and returns a resolved promise like a completed share.
 async function stubShare(page,{canShare=true,behavior='resolve'}={}){
  await page.addInitScript(({canShare,behavior})=>{
-  window.__save={calls:0,microtaskDrained:null,activation:null,files:[]};
-  document.addEventListener('click',()=>{
-   window.__save.microtaskDrained=false;
-   queueMicrotask(()=>{window.__save.microtaskDrained=true;});
-  },true);
+  window.__save={calls:0,handlerReturned:null,synced:[],activation:[],files:[]};
+  document.addEventListener('click',()=>{window.__save.handlerReturned=false;},true);
+  addEventListener('click',()=>{window.__save.handlerReturned=true;});
   Object.defineProperty(navigator,'canShare',{configurable:true,value:data=>canShare&&!!(data&&Array.isArray(data.files)&&data.files.length===1)});
   Object.defineProperty(navigator,'share',{configurable:true,value:data=>{
    const file=data&&data.files&&data.files[0];
    window.__save.calls+=1;
-   window.__save.microtaskDrained=!!window.__save.microtaskDrained;
-   window.__save.activation=!!(navigator.userActivation&&navigator.userActivation.isActive);
+   window.__save.synced.push(window.__save.handlerReturned!==true);
+   window.__save.activation.push(!!(navigator.userActivation&&navigator.userActivation.isActive));
    window.__save.files.push(file?{name:file.name,type:file.type,size:file.size,isFile:file instanceof File}:null);
    if(behavior==='abort')return Promise.reject(Object.assign(new Error('share canceled'),{name:'AbortError'}));
-   if(behavior==='denied')return Promise.reject(Object.assign(new Error('share not allowed'),{name:'NotAllowedError'}));
+   if(behavior==='denied'||(behavior==='denied-once'&&window.__save.calls===1))return Promise.reject(Object.assign(new Error('share not allowed'),{name:'NotAllowedError'}));
    return Promise.resolve();
   }});
  },{canShare,behavior});
@@ -64,9 +62,9 @@ test('phone (pointer: coarse) calls the share sheet synchronously so the image l
  await page.locator('#download').click();
  const save=await page.evaluate(()=>window.__save);
  expect(save.calls).toBe(1);
- // Same synchronous call stack as the click: no microtask drained before navigator.share.
- expect(save.microtaskDrained).toBe(false);
- expect(save.activation).toBe(true);
+ // Same synchronous call stack as the click: the button handler had not returned yet.
+ expect(save.synced).toEqual([true]);
+ expect(save.activation[0]).toBe(true);
  expect(save.files[0]).toMatchObject({name:'framefit-compressed.jpg',type:'image/jpeg',isFile:true});
  expect(save.files[0].size).toBeGreaterThan(0);
  await expect(page.locator('#status')).toContainText('공유 시트');
@@ -96,35 +94,43 @@ test('a share sheet that cannot open falls back to download plus long-press prev
  test.skip(testInfo.project.name!=='mobile-390-chromium','mobile 390px project');
  await stubShare(page,{canShare:true,behavior:'denied'});
  await ready(page);
- const waiting=page.waitForEvent('download');
- await page.locator('#download').click();
- expect((await waiting).suggestedFilename()).toBe('framefit-compressed.jpg');
  const modal=page.locator('#save-modal');
- await expect(modal).toBeVisible();
+ for(const close of ['escape','backdrop']){
+  const waiting=page.waitForEvent('download');
+  await page.locator('#download').click();
+  expect((await waiting).suggestedFilename()).toBe('framefit-compressed.jpg');
+  await expect(modal).toBeVisible();
+  await expect(page.locator('#save-modal-img')).toHaveAttribute('src',/^blob:/);
+  await expect(page.locator('#save-modal-share')).toBeVisible();
+  const attempt=(await events(page)).filter(event=>event.name==='download_attempt').at(-1);
+  expect(attempt.save_method).toBe('preview_modal');
+  if(close==='escape'){
+   // 이전 포커스(#download)로 돌아온다.
+   await page.keyboard.press('Escape');
+  }else{
+   await page.locator('#save-modal').click({position:{x:6,y:6}});
+  }
+  await expect(modal).toBeHidden();
+  expect(await page.locator('#save-modal-img').getAttribute('src')).toBeNull();
+ }
  await expect(page.locator('#save-modal-title')).toContainText('사진첩');
  await expect(page.locator('#save-modal-body')).toContainText('길게 눌러');
- const src=await page.locator('#save-modal-img').getAttribute('src');
- expect(src).toMatch(/^blob:/);
- await expect(page.locator('#save-modal-share')).toBeVisible();
- const attempt=(await events(page)).filter(event=>event.name==='download_attempt').at(-1);
- expect(attempt.save_method).toBe('preview_modal');
+});
 
- // Escape closes and restores focus; the backdrop click closes too.
- await page.keyboard.press('Escape');
- await expect(modal).toBeHidden();
- expect(await page.locator('#save-modal-img').getAttribute('src')).toBeNull();
- await page.locator('#download').click();
- await expect(modal).toBeVisible();
- await page.locator('#save-modal').click({position:{x:6,y:6}});
- await expect(modal).toBeHidden();
-
- // The modal's own share button gets a fresh user activation and retries the share sheet.
+test('the modal share button retries the share sheet with a fresh activation',async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=='mobile-390-chromium','mobile 390px project');
+ await stubShare(page,{canShare:true,behavior:'denied-once'});
+ await ready(page);
+ const modal=page.locator('#save-modal');
  await page.locator('#download').click();
  await expect(modal).toBeVisible();
  await page.locator('#save-modal-share').click();
  await expect(modal).toBeHidden();
  await expect(page.locator('#status')).toContainText('공유 시트');
- expect(await page.evaluate(()=>window.__save.calls)).toBe(2);
+ const save=await page.evaluate(()=>window.__save);
+ expect(save.calls).toBe(2);
+ expect(save.synced).toEqual([true,true]);
+ expect((await events(page)).filter(event=>event.name==='download_attempt')).toHaveLength(1);
 });
 
 test('without a share sheet the modal offers long-press, file download and close',async({page},testInfo)=>{
@@ -160,7 +166,7 @@ test('Android UA uses the same share path to the gallery',async({browser},testIn
   await page.locator('#download').click();
   const save=await page.evaluate(()=>window.__save);
   expect(save.calls).toBe(1);
-  expect(save.microtaskDrained).toBe(false);
+  expect(save.synced).toEqual([true]);
   expect(save.files[0]).toMatchObject({name:'framefit-compressed.jpg',type:'image/jpeg',isFile:true});
   expect(await noFile).toBe('none');
   await expect(page.locator('#save-modal')).toBeHidden();

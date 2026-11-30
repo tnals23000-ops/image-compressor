@@ -20,6 +20,7 @@ Open `http://127.0.0.1:4173`. Stop with Ctrl+C. The bundled server binds loopbac
 - Apply orientation, then search JPEG quality at the same displayed dimensions. Quality floor 0.35, ceiling 0.95, eight bounded search steps. Browser encoders may differ.
 - If quality alone cannot fit, display a proposed aspect-ratio-preserving size. A smaller Canvas is created **only after explicit acceptance**. Further reduction, if necessary, requires another acceptance.
 - Exact before/after bytes, KB, dimensions, savings and pixel-dimension-change notice; only validated output can be downloaded.
+- **Phone saves to Photos/Gallery, not the downloads folder**: on iPhone/iPad/iPod/Android (or any coarse-pointer device) the save button opens the share sheet synchronously with the compressed file; if the sheet cannot open, the page keeps the file download and shows the result large in a preview modal to long-press and save. Desktop keeps the instant file download. (`navigator.share` is stubbed in the automated tests; physical-device gallery saving is still unverified.)
 - An already-small **JPEG** original is saved unchanged **with its metadata retained**. PNG/WebP are always re-encoded to JPEG (transparent areas become white); re-encoded output does not copy original EXIF. Compression is lossy; inspect faces/text and the destination’s requirements yourself.
 - No PDF/GIF or other formats, batching, ZIP, cropping, AI, server uploads, ads or live analytics. Output is always JPEG at or below the target bytes.
 
@@ -35,7 +36,7 @@ npm run test:browser
 The suite uses actual downloaded JPEG bytes, opens those JPEGs again, checks dimensions/orientation/EXIF, and records local timings and HTTP requests. It runs desktop Chromium and 390px Chromium mobile emulation. It is **not** Android Chrome or iOS Safari device evidence.
 
 - Fixed fixtures: [`tests/fixtures/manifest.json`](tests/fixtures/manifest.json); generated using `node scripts/generate-fixtures.mjs`. Regeneration intentionally replaces fixtures and requires fresh verification.
-- Machine results: [`qa/results.json`](qa/results.json), `qa/*/tasks.json`, saved output JPEGs under `qa/*/downloads/`, screenshots under `qa/*/`.
+- Machine results: [`qa/results.json`](qa/results.json), `qa/*/tasks.json` and `qa/*/tasks-2.json` (the 20 fixtures are checked in two page lifetimes), saved output JPEGs under `qa/*/downloads/`, screenshots under `qa/*/`.
 - Scope, evidence, TDD observations and remaining checks: [`docs/verification.md`](docs/verification.md).
 
 ## Privacy and measurement

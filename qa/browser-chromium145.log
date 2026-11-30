@@ -1,0 +1,91 @@
+
+Running 44 tests using 1 worker
+
+  ✓   1 [desktop-chromium] › tests/browser/app.spec.js:7:1 › retries retain first target and duplicate clicks do not duplicate task starts (3.1s)
+  ✓   2 [desktop-chromium] › tests/browser/app.spec.js:36:1 › valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit (1.9s)
+  ✓   3 [desktop-chromium] › tests/browser/app.spec.js:48:1 › back-forward cache restore clears released photo resources safely (2.6s)
+  ✓   4 [desktop-chromium] › tests/browser/app.spec.js:54:1 › resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers (1.8s)
+  ✓   5 [desktop-chromium] › tests/browser/i18n-format.spec.js:45:1 › first visit is Korean and Helvetica; English toggle shows a plain & with no entity text (360ms)
+  ✓   6 [desktop-chromium] › tests/browser/i18n-format.spec.js:68:1 › PNG and WebP sources compress to a JPEG at or below the limit with pixels kept (5.3s)
+  ✓   7 [desktop-chromium] › tests/browser/i18n-format.spec.js:87:1 › a small PNG is re-encoded to JPEG instead of being served as .jpg with PNG bytes (482ms)
+  ✓   8 [desktop-chromium] › tests/browser/i18n-format.spec.js:106:1 › undecodable HEIC and unsupported files get specific guidance, never a silent failure (329ms)
+  ✓   9 [desktop-chromium] › tests/browser/mobile-save.spec.js:43:1 › desktop click downloads at once: no share call, no preview modal (1.4s)
+  -  10 [desktop-chromium] › tests/browser/mobile-save.spec.js:57:1 › phone (pointer: coarse) calls the share sheet synchronously so the image lands in Photos
+  -  11 [desktop-chromium] › tests/browser/mobile-save.spec.js:78:1 › closing the share sheet is silent: no error, no modal, no download attempt
+  -  12 [desktop-chromium] › tests/browser/mobile-save.spec.js:93:1 › a share sheet that cannot open falls back to download plus long-press preview modal
+  -  13 [desktop-chromium] › tests/browser/mobile-save.spec.js:120:1 › the modal share button retries the share sheet with a fresh activation
+  -  14 [desktop-chromium] › tests/browser/mobile-save.spec.js:136:1 › without a share sheet the modal offers long-press, file download and close
+  ✓  15 [desktop-chromium] › tests/browser/mobile-save.spec.js:154:1 › Android UA uses the same share path to the gallery (2.7s)
+  ✓  16 [desktop-chromium] › tests/browser/mobile-save.spec.js:178:1 › Android UA without a share sheet still reaches the gallery through the modal (1.6s)
+  -  17 [desktop-chromium] › tests/browser/mobile-save.spec.js:198:1 › an already-small JPEG keeps its original file name in the share sheet
+{"project":"desktop-chromium","part":1,"tasks":15,"verified":15,"p95Ms":334.72960599999715}
+  ✓  18 [desktop-chromium] › tests/browser/verification.spec.js:90:1 › 15 fixed valid JPEG tasks (landscape, portrait, high detail): real saved bytes, consented resolution, EXIF, network and measured timings (13.5s)
+  ✘  19 [desktop-chromium] › tests/browser/verification.spec.js:97:1 › 5 fixed valid JPEG tasks (tiny, original, EXIF orientation, 20MP boundary): real saved bytes, consented resolution, EXIF, network and measured timings (3.0m)
+  ✓  20 [desktop-chromium] › tests/browser/verification.spec.js:104:1 › errors, target boundaries, language, original metadata and keyboard recovery (2.4s)
+  ✓  21 [desktop-chromium] › tests/browser/verification.spec.js:128:1 › exact 10MB byte boundary is accepted and recompressed, not rejected as oversize (1.8s)
+  ✓  22 [desktop-chromium] › tests/browser/verification.spec.js:134:1 › normal mode has no QA event store or external network requests (424ms)
+  ✓  23 [mobile-390-chromium] › tests/browser/app.spec.js:7:1 › retries retain first target and duplicate clicks do not duplicate task starts (3.2s)
+  ✓  24 [mobile-390-chromium] › tests/browser/app.spec.js:36:1 › valid JPEG compresses at unchanged resolution and downloaded bytes really meet limit (1.9s)
+  ✓  25 [mobile-390-chromium] › tests/browser/app.spec.js:48:1 › back-forward cache restore clears released photo resources safely (2.5s)
+  ✓  26 [mobile-390-chromium] › tests/browser/app.spec.js:54:1 › resize decline never produces a smaller canvas, target edits clear stale downloads, encode failure recovers (1.8s)
+  ✓  27 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:45:1 › first visit is Korean and Helvetica; English toggle shows a plain & with no entity text (295ms)
+  ✓  28 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:68:1 › PNG and WebP sources compress to a JPEG at or below the limit with pixels kept (5.5s)
+  ✓  29 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:87:1 › a small PNG is re-encoded to JPEG instead of being served as .jpg with PNG bytes (477ms)
+  ✓  30 [mobile-390-chromium] › tests/browser/i18n-format.spec.js:106:1 › undecodable HEIC and unsupported files get specific guidance, never a silent failure (307ms)
+  -  31 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:43:1 › desktop click downloads at once: no share call, no preview modal
+  ✓  32 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:57:1 › phone (pointer: coarse) calls the share sheet synchronously so the image lands in Photos (2.6s)
+  ✓  33 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:78:1 › closing the share sheet is silent: no error, no modal, no download attempt (2.7s)
+  ✓  34 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:93:1 › a share sheet that cannot open falls back to download plus long-press preview modal (1.5s)
+  ✓  35 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:120:1 › the modal share button retries the share sheet with a fresh activation (1.4s)
+  ✓  36 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:136:1 › without a share sheet the modal offers long-press, file download and close (1.4s)
+  -  37 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:154:1 › Android UA uses the same share path to the gallery
+  -  38 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:178:1 › Android UA without a share sheet still reaches the gallery through the modal
+  ✓  39 [mobile-390-chromium] › tests/browser/mobile-save.spec.js:198:1 › an already-small JPEG keeps its original file name in the share sheet (1.4s)
+{"project":"mobile-390-chromium","part":1,"tasks":15,"verified":15,"p95Ms":352.9212419999967}
+  ✓  40 [mobile-390-chromium] › tests/browser/verification.spec.js:90:1 › 15 fixed valid JPEG tasks (landscape, portrait, high detail): real saved bytes, consented resolution, EXIF, network and measured timings (13.0s)
+{"project":"mobile-390-chromium","part":2,"tasks":5,"verified":5,"p95Ms":1398.395034000001}
+  ✓  41 [mobile-390-chromium] › tests/browser/verification.spec.js:97:1 › 5 fixed valid JPEG tasks (tiny, original, EXIF orientation, 20MP boundary): real saved bytes, consented resolution, EXIF, network and measured timings (4.8s)
+  ✓  42 [mobile-390-chromium] › tests/browser/verification.spec.js:104:1 › errors, target boundaries, language, original metadata and keyboard recovery (2.3s)
+  ✓  43 [mobile-390-chromium] › tests/browser/verification.spec.js:128:1 › exact 10MB byte boundary is accepted and recompressed, not rejected as oversize (1.8s)
+  ✓  44 [mobile-390-chromium] › tests/browser/verification.spec.js:134:1 › normal mode has no QA event store or external network requests (547ms)
+
+
+  1) [desktop-chromium] › tests/browser/verification.spec.js:97:1 › 5 fixed valid JPEG tasks (tiny, original, EXIF orientation, 20MP boundary): real saved bytes, consented resolution, EXIF, network and measured timings 
+
+    [31mTest timeout of 180000ms exceeded.[39m
+
+    Error: locator.click: Target crashed 
+    Call log:
+    [2m  - waiting for locator('[data-kb="200"]')[22m
+    [2m    - locator resolved to <button type="button" data-kb="200" aria-pressed="false">200 KB</button>[22m
+    [2m  - attempting click action[22m
+    [2m    - waiting for element to be visible, enabled and stable[22m
+
+
+      41 |   await expect(page.locator('#compress')).toBeEnabled();
+      42 |   await expect(page.locator('#before-stats')).toContainText(`${spec.displayWidth} × ${spec.displayHeight}`);
+    > 43 |   await page.locator(`[data-kb="${spec.targetKB}"]`).click();
+         |                                                      ^
+      44 |   const drawStart=await page.evaluate(()=>window.__qaDraws.length);
+      45 |   const started=performance.now();await page.locator('#compress').click();
+      46 |   await expect.poll(async()=>await page.locator('#download').isEnabled()||await page.locator('#resize-offer').isVisible()).toBe(true);
+        at runTasks (/workspace/work/image-compressor/tests/browser/verification.spec.js:43:54)
+        at /workspace/work/image-compressor/tests/browser/verification.spec.js:100:13
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/verification-5-fixed-valid-02408-etwork-and-measured-timings-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/verification-5-fixed-valid-02408-etwork-and-measured-timings-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/browser/verification.spec.js:97:1 › 5 fixed valid JPEG tasks (tiny, original, EXIF orientation, 20MP boundary): real saved bytes, consented resolution, EXIF, network and measured timings 
+  9 skipped
+  34 passed (4.8m)
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

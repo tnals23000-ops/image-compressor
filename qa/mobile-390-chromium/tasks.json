@@ -1,44 +1,45 @@
 {
   "project": "mobile-390-chromium",
-  "browserVersion": "145.0.7632.6",
+  "part": 1,
+  "browserVersion": "159.0.8154.6",
   "viewport": {
     "width": 390,
     "height": 844
   },
   "fixtureKind": "synthetic; no real faces or target users",
-  "tasks": 20,
-  "verified": 20,
-  "primaryEligibleTasks": 17,
-  "p95Ms": 512.0613599999997,
+  "tasks": 15,
+  "verified": 15,
+  "primaryEligibleTasks": 15,
+  "p95Ms": 337.5546919999979,
   "timingDefinition": "click Compress to verified result UI, including automated explicit resize accepts; local QA only, not production p95",
   "requests": [
     {
-      "url": "http://127.0.0.1:4197/?qa=1",
+      "url": "http://127.0.0.1:4173/?qa=1",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:4197/src/style.css",
+      "url": "http://127.0.0.1:4173/src/style.css",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:4197/src/app.js",
+      "url": "http://127.0.0.1:4173/src/app.js",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:4197/src/core.js",
+      "url": "http://127.0.0.1:4173/src/core.js",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:4197/src/i18n.js",
+      "url": "http://127.0.0.1:4173/src/i18n.js",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:4197/src/analytics.js",
+      "url": "http://127.0.0.1:4173/src/analytics.js",
       "method": "GET",
       "body": null
     }
@@ -59,7 +60,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 496.08187599999656,
+      "elapsedMs": 252.91574700000274,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -72,7 +73,7 @@
       "height": 400,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 234.85647799999424,
+      "elapsedMs": 172.49790999999823,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -85,7 +86,7 @@
       "height": 400,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 253.1360399999976,
+      "elapsedMs": 173.37449600000036,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -103,7 +104,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 512.0613599999997,
+      "elapsedMs": 337.5546919999979,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -116,7 +117,7 @@
       "height": 400,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 387.260703999993,
+      "elapsedMs": 163.27576899999985,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -129,7 +130,7 @@
       "height": 400,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 255.32347499999742,
+      "elapsedMs": 159.56753000000026,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -147,7 +148,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 402.273199999996,
+      "elapsedMs": 335.2853709999981,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -160,7 +161,7 @@
       "height": 600,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 233.533067999997,
+      "elapsedMs": 172.36635899999965,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -173,7 +174,7 @@
       "height": 600,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 236.07468900000094,
+      "elapsedMs": 192.50926099999924,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -191,7 +192,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 304.7382499999949,
+      "elapsedMs": 330.306779999999,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -204,7 +205,7 @@
       "height": 600,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 330.6052110000019,
+      "elapsedMs": 173.01917500000127,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -222,7 +223,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 353.0912670000034,
+      "elapsedMs": 330.32628499999555,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -240,7 +241,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 372.71622199999547,
+      "elapsedMs": 337.05803000000014,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -253,7 +254,7 @@
       "height": 640,
       "accepted": [],
       "originalUnchanged": false,
-      "elapsedMs": 462.1896540000016,
+      "elapsedMs": 173.51147800000035,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     },
@@ -271,72 +272,7 @@
         }
       ],
       "originalUnchanged": false,
-      "elapsedMs": 353.1075060000003,
-      "verified": true,
-      "visualQuality": "synthetic only; human face/readability review pending"
-    },
-    {
-      "id": "tiny",
-      "targetKB": 50,
-      "inputBytes": 10557,
-      "outputBytes": 10557,
-      "width": 120,
-      "height": 80,
-      "accepted": [],
-      "originalUnchanged": true,
-      "elapsedMs": 93.58679299999494,
-      "verified": true,
-      "visualQuality": "synthetic only; human face/readability review pending"
-    },
-    {
-      "id": "small-original",
-      "targetKB": 100,
-      "inputBytes": 3686,
-      "outputBytes": 3686,
-      "width": 200,
-      "height": 150,
-      "accepted": [],
-      "originalUnchanged": true,
-      "elapsedMs": 165.7098460000052,
-      "verified": true,
-      "visualQuality": "synthetic only; human face/readability review pending"
-    },
-    {
-      "id": "exif-rotated",
-      "targetKB": 100,
-      "inputBytes": 233427,
-      "outputBytes": 99356,
-      "width": 400,
-      "height": 600,
-      "accepted": [],
-      "originalUnchanged": false,
-      "elapsedMs": 332.5785810000016,
-      "verified": true,
-      "visualQuality": "synthetic only; human face/readability review pending"
-    },
-    {
-      "id": "exif-original",
-      "targetKB": 50,
-      "inputBytes": 10622,
-      "outputBytes": 10622,
-      "width": 80,
-      "height": 120,
-      "accepted": [],
-      "originalUnchanged": true,
-      "elapsedMs": 92.53972500000236,
-      "verified": true,
-      "visualQuality": "synthetic only; human face/readability review pending"
-    },
-    {
-      "id": "20mp-boundary",
-      "targetKB": 200,
-      "inputBytes": 352280,
-      "outputBytes": 185135,
-      "width": 5000,
-      "height": 4000,
-      "accepted": [],
-      "originalUnchanged": false,
-      "elapsedMs": 3905.4604860000036,
+      "elapsedMs": 337.0813180000041,
       "verified": true,
       "visualQuality": "synthetic only; human face/readability review pending"
     }
