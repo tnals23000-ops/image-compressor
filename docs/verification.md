@@ -1,5 +1,15 @@
 # S002 local verification · 2026-11-30
 
+## 0.3.0 라이브 배포 확인 · 2026-11-30 16:08Z (이슈 #9, PR #8 병합 `17e73b6`)
+
+PR #8 병합(`17e73b64319ff92ce044d230b58da19915dcbfc9`, 16:06:42Z) 뒤 두 호스트가 0.3.0을 서빙하는지 실제 요청과 브라우저로 확인했다.
+
+- **두 호스트 HTTP 200**: [GitHub Pages](https://tnals23000-ops.github.io/image-compressor/) 8,740바이트, [Cloudflare Pages](https://image-compressor-6bb.pages.dev/) 8,740바이트(16:08Z 요청). Cloudflare는 `/index.html` 요청을 308로 `/`에 넘기므로 루트 HTML로 비교했다.
+- **해시 일치**: 두 호스트의 `index.html` md5 `47533f09705b4cac22c7ed165a08d30c`, `src/app.js` md5 `688e651cc83f47157fa11954457ab917`가 로컬 `main`(`17e73b6`)과 같다. GitHub Pages 빌드 run `1418334930`이 커밋 `17e73b6`으로 `built`(16:07:05Z)이며, Cloudflare 프로덕션도 같은 커밋 내용을 서빙한다(에셋 해시 일치로 확인, 대시보드 배포 이력 화면은 보지 않았다).
+- **390×844 모바일(터치) 미리보기 모달**: `isMobile`·`hasTouch`(pointer: coarse) Chromium으로 라이브 페이지를 직접 조작했다. 합성 JPEG 600×400·245,409바이트 → 100KB 목표 → **99,551바이트**, 저장 클릭 시 파일 내려받기 1건과 함께 제목 `사진첩에 저장`·`아래 이미지를 길게 눌러 '사진에 저장'을 선택하세요.`·`blob:` 이미지·`파일로 다운로드`·`닫기`가 있는 모달이 떴고 pageerror는 0이었다. [모달 화면](../qa/live/mobile-390-save-modal-gh.png)(Cloudflare도 동일 [화면](../qa/live/mobile-390-save-modal-cf.png)) · [첫 화면](../qa/live/mobile-390-initial-gh.png) · 내려받은 파일 [mobile-390-saved-gh.jpg](../qa/live/mobile-390-saved-gh.jpg)(99,551바이트, 600×400).
+- **1440×1000 데스크톱**: 같은 입력에서 저장 클릭 즉시 `framefit-compressed.jpg` 다운로드(99,607바이트, 600×400), 모달 없음, 오류 없음. [결과 화면](../qa/live/desktop-1440-result.png)
+- **한계**: 이 확인은 합성 이미지 1장과 Chromium 에뮬레이션이며, **실제 iPhone Safari·Android Chrome의 공유 시트 → 사진 앱/갤러리 저장은 확인하지 않았다**. Chromium에는 `navigator.share`가 없어 라이브에서는 공유 버튼이 숨겨진 모달 폴백 경로만 봤고, 공유 시트 경로의 증거는 자동 테스트의 모킹된 `navigator.share`뿐이다. 인앱 브라우저(카카오톡 등)의 길게 눌러 저장과 사진 권한·앨범 지정도 미검증이다.
+
 ## 0.3.0 모바일 사진첩 저장 재검증 · 2026-11-30 (이슈 #7)
 
 - 요청: 아이폰에서 공개 프리뷰를 직접 써 본 사용자가 "사진첩으로 저장되지 않고 파일 앱으로 빠진다"고 알렸고, 이어 **아이폰·안드로이드 모두 모바일은 사진첩(갤러리)** 으로 저장되게 해 달라고 지시했다.

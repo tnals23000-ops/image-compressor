@@ -11,6 +11,7 @@
 - **문구**: 모달 제목·안내·버튼과 공유 완료 상태를 한/영 사전에 추가했다. 한국어 정적 HTML이 원본이다.
 - **테스트**: 새 동작을 실패 테스트로 먼저 고정했다(`tests/browser/mobile-save.spec.js` 9건). ① 데스크톱 회귀(공유 0회·모달 없음) ② 390px `pointer: coarse`에서 클릭 핸들러 call stack 안 동기 `navigator.share`(핸들러 반환 전 호출 여부·user activation을 기록) ③ `AbortError` 조용한 종료 ④ 인앱 브라우저형 실패 → 다운로드+모달, Escape·배경 닫기 ⑤ 모달의 공유 재시도 ⑥ 공유 시트가 아예 없을 때 모달만 ⑦ **Android UA** 공유 경로 ⑧ Android UA + 공유 시트 없음 → 모달 ⑨ 원본 유지 JPEG의 공유 파일명. 기존 스펙 4개는 모바일에서 열리는 모달을 닫고 이어 가도록만 고쳤다.
 - 검증 결과와 환경 한계는 [docs/verification.md](docs/verification.md)를 따른다. `navigator.share`는 Chromium에서 모킹했으므로 **실제 iPhone/Android의 공유 시트 → 사진첩 저장은 미검증**이다.
+- **배포 확인(2026-11-30 16:08Z, 이슈 #9)**: PR #8 병합 `17e73b6` 뒤 두 호스트(GitHub Pages·Cloudflare Pages) 모두 HTTP 200, `index.html` md5 `47533f09`·`src/app.js` md5 `688e651c`가 `main`과 일치. 390×844 터치 환경에서 다운로드와 `사진첩에 저장` 미리보기 모달, 1440px에서는 즉시 다운로드·모달 없음. 상세와 한계는 [docs/verification.md](docs/verification.md).
 
 ## 0.2.0 · 2026-11-30 · Korean default, Helvetica, PNG/WebP/HEIC input
 
