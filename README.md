@@ -1,2 +1,55 @@
-# image-compressor
-S002 browser-only target-size JPEG compressor — implementation in progress
+# FrameFit · S002 target-size JPEG compressor
+
+An original, local-first tool for making a single JPEG fit a file-size limit. English by default, with a Korean toggle. **PR candidate; not publicly deployed or fully launch-validated.**
+
+## Run locally
+
+Requires Node.js 22+ (exercised with Node 24.19.0). No backend, API keys, account or production runtime dependencies.
+
+```bash
+npm ci
+npm start
+```
+
+Open `http://127.0.0.1:4173`. Stop with Ctrl+C. The bundled server binds loopback only and is a local development server, not a production host. Do not deploy the entire repository: the runtime needs only `index.html` and `src/`.
+
+## What it does
+
+- One JPEG/JPG up to **10,000,000 bytes and 20,000,000 pixels**; sniffed JPEG markers and real browser decoding, not just a file extension.
+- 50 / 100 / 200KB presets, default 100KB; custom whole-number 10–1000KB. **1KB = 1,000 bytes**. Aim at or below the limit, not exact padding.
+- Apply orientation, then search JPEG quality at the same displayed dimensions. Quality floor 0.35, ceiling 0.95, eight bounded search steps. Browser encoders may differ.
+- If quality alone cannot fit, display a proposed aspect-ratio-preserving size. A smaller Canvas is created **only after explicit acceptance**. Further reduction, if necessary, requires another acceptance.
+- Exact before/after bytes, KB, dimensions, savings and pixel-dimension-change notice; only validated output can be downloaded.
+- Already-small original is saved unchanged **with its metadata retained**. Re-encoded output does not copy original EXIF. Compression is lossy; inspect faces/text and the destination’s requirements yourself.
+- No PNG, HEIC, PDF, batching, ZIP, cropping, AI, server uploads, ads or live analytics.
+
+## Verify
+
+```bash
+npx playwright install chromium
+npm test
+npm run check
+npm run test:browser
+```
+
+The suite uses actual downloaded JPEG bytes, opens those JPEGs again, checks dimensions/orientation/EXIF, and records local timings and HTTP requests. It runs desktop Chromium and 390px Chromium mobile emulation. It is **not** Android Chrome or iOS Safari device evidence.
+
+- Fixed fixtures: [`tests/fixtures/manifest.json`](tests/fixtures/manifest.json); generated using `node scripts/generate-fixtures.mjs`. Regeneration intentionally replaces fixtures and requires fresh verification.
+- Machine results: [`qa/results.json`](qa/results.json), `qa/*/tasks.json`, saved output JPEGs under `qa/*/downloads/`, screenshots under `qa/*/`.
+- Scope, evidence, TDD observations and remaining checks: [`docs/verification.md`](docs/verification.md).
+
+## Privacy and measurement
+
+Photos stay in this browser tab. No photo/filename/EXIF/free-text telemetry. No third-party fonts or runtime scripts. A restrictive CSP disallows network connections. Closing or replacing a photo releases its object URLs; restoring a back-forward-cached document reloads to avoid closed bitmap reuse.
+
+`src/analytics.js` exports a safe allowlisted **no-op-by-default adapter**, not a live analytics integration. `?qa=1` enables a memory-only developer event list (`window.__framefitQA.events`); every such event has `developer_test: true`, and closing/reloading clears it. It never sends aggregate metrics. S001 GA4 identifiers are not reused. Any live analytics adapter requires a separate privacy/configuration decision.
+
+Task IDs and first byte targets persist through retries for the selected photo. New photos/new explicit tasks get new IDs. A larger retry target cannot retroactively qualify an output above the first target. Already-small originals are excluded from the primary metric. A future aggregator must count **distinct task_id with primary_eligible download_attempt**, not count repeated clicks or assume the first attempt is the only qualifying attempt. Download attempts do not prove actual user disk save or form acceptance.
+
+## Project records
+
+- [Plan / 기획](docs/기획.md) · [Operations / 운영체크](docs/운영체크.md) · [Changelog](CHANGELOG.md) · [Issue #1](https://github.com/tnals23000-ops/image-compressor/issues/1)
+- General select → compress → compare → download inspiration: the parent-inspected imgpresso homepage, 2026-11-30. No competitor file compression was tested and no logos, source, testimonials, text or assets were copied.
+- Implementation: Hermes (`tnals23000-ops`), branch `hermes/s002-mvp`. Parent agent owns independent review, merge/deploy and the private ops records. No deploy workflow is installed. Hosting terms, final URL, sitemap/robots/canonical, live measurement, physical mobile devices, real-face readability, target-user tests, search and monetization remain pending.
+
+Report issues through this repository’s Issues tab. **Do not attach private photos or metadata.**
