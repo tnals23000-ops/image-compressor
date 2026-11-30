@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {dismissSaveModal} from './helpers.mjs';
 
 // Synthetic sources generated in the page: no real photos, no fixtures on disk.
 async function source(page,type='image/jpeg',w=600,h=400,seed=19){
@@ -27,7 +28,9 @@ async function select(page,buffer,name,type){
 }
 async function save(page){
  const waiting=page.waitForEvent('download');await page.locator('#download').click();
- const download=await waiting;return {name:download.suggestedFilename(),bytes:await readFile(await download.path())};
+ const download=await waiting;const result={name:download.suggestedFilename(),bytes:await readFile(await download.path())};
+ await dismissSaveModal(page);
+ return result;
 }
 async function decoded(page,bytes){
  return page.evaluate(async data=>{

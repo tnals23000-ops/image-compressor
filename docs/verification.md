@@ -1,5 +1,23 @@
 # S002 local verification · 2026-11-30
 
+## 0.3.0 모바일 사진첩 저장 재검증 · 2026-11-30 (이슈 #7)
+
+- 요청: 아이폰에서 공개 프리뷰를 직접 써 본 사용자가 "사진첩으로 저장되지 않고 파일 앱으로 빠진다"고 알렸고, 이어 **아이폰·안드로이드 모두 모바일은 사진첩(갤러리)** 으로 저장되게 해 달라고 지시했다.
+- 구현: 모바일 환경(`(pointer: coarse)` 또는 iPhone/iPad/iPod/Android UA)에서 다운로드 클릭의 동기 call stack 안에서 `File` 생성 → `navigator.canShare({files})` 참이면 `navigator.share({files})` 동기 호출. `AbortError`는 조용히 종료, 그 밖의 실패나 공유 미지원은 기존 `<a download>` + 길게 눌러 저장하는 미리보기 모달로 폴백. 데스크톱은 즉시 다운로드 그대로. `download_attempt.save_method`만 추가.
+- 새 브라우저 스펙 [`mobile-save.spec.js`](../tests/browser/mobile-save.spec.js) 9건(프로젝트별 실행 6 + 3):
+  - 데스크톱: 클릭 즉시 `framefit-compressed.jpg` 다운로드, `navigator.share` 호출 0회, 모달 없음, `save_method=download`.
+  - 390×844 `pointer: coarse`(hasTouch): 공유 호출 1회, **핸들러가 반환되기 전**에 호출됨(윈도 버블 리스너가 본 반환 플래그가 false), `userActivation.isActive` 참, `files[0]`이 `File`·`image/jpeg`·`framefit-compressed.jpg`, 다운로드 이벤트 0건, `save_method=share`.
+  - `AbortError`: 다운로드 0건·모달 없음·오류 문구 없음·`download_attempt` 0건, 다운로드 버튼은 그대로 사용 가능.
+  - `NotAllowedError`(인앱 브라우저형): 다운로드 1건 + 모달 표시(제목·`길게 눌러` 안내·`blob:` 이미지·공유 버튼), `save_method=preview_modal`, Escape·배경 탭으로 닫히고 이미지 `src` 제거.
+  - 모달의 공유 버튼: 두 번째 호출이 성공하면 모달이 닫히고 "공유 시트로 내보냈어요" 상태, `download_attempt`는 1건 유지.
+  - 공유 미지원: 다운로드 + 모달, 공유 버튼 숨김, 모달의 파일 다운로드 버튼이 다시 다운로드.
+  - Android UA(`Pixel 8`, 412×915, hasTouch): 같은 동기 공유 경로, 다운로드 0건. Android UA + 공유 미지원: 다운로드 + 모달.
+  - 원본 유지 JPEG(EXIF 원본, 80×120): 공유 파일명 `framefit-original.jpg`, 바이트 수 동일.
+- 기존 스펙은 모바일에서 다운로드 뒤 열리는 모달을 닫고 이어 가도록 헬퍼 한 줄만 추가했다. 검사 항목·기대값은 그대로다.
+- 20개 고정 JPEG 매트릭스는 **페이지 수명 때문에 두 배치로 나눴다**(15 + 5). 같은 20개 파일·같은 목표·같은 검사이고, 파일만 `qa/<project>/tasks.json`(1배치)과 `qa/<project>/tasks-2.json`(2배치)로 나뉜다. 이유: 이 샌드박스의 고정 Chromium 145에서 19개 작업 뒤 5000×4000 이미지를 붙이면 렌더러 애니메이션 프레임이 멈춰 클릭 안정성 대기가 끝나지 않거나 렌더러가 죽었다(0.2.0 시점 실행에서도 같은 테스트가 241초 타임아웃).
+- **실행 결과(2026-11-30, 이 샌드박스)**: `npm test` **6/6**, `npm run check` exit 0. `npm run test:browser` **35/35 통과**(모바일 390px 19건 + 데스크톱 16건, 1.9분) — 단, 아래 환경 한계에 적은 대로 이 실행은 샌드박스에 함께 설치된 Chrome 159 바이너리를 `launchOptions.executablePath`로 지정해 돌린 결과다(저장소 설정 파일은 바꾸지 않았다). 고정 Chromium 145로 그대로 돌리면 **34/35**, 유일한 실패가 데스크톱 20MP 배치의 렌더러 크래시(`locator.click: Target crashed`)다. 로그: `qa/browser.log`(35/35), `qa/browser-chromium145.log`(34/35).
+- **미검증**: 실제 iPhone Safari·Android Chrome의 공유 시트 → 사진 앱/갤러리 저장, 인앱 브라우저(카카오톡 등)의 길게 눌러 저장, 사진 권한·앨범 지정은 확인하지 않았다. Chromium의 `navigator.share`는 모킹이며, 모바일 저장 성공은 "공유 시트에 파일을 넘겼다"까지다. 실사진 얼굴·글자 가독성, 사용자 관찰도 그대로 미완료다.
+
 ## 0.2.0 변경 재검증 · 2026-11-30 (이슈 #5)
 
 - 실행 환경: Linux 샌드박스(Debian bookworm 라이브러리 추출본), Node 22.14.0, Playwright 1.58.2, Chromium **145.0.7632.6**. 데스크톱 1440×1000, 모바일 **390×844 에뮬레이션**. 이번 실행도 실제 Android/iOS 기기는 아니다.

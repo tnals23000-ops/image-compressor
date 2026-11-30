@@ -59,6 +59,7 @@ function setLanguage(next){
 }
 function reset(){
  if(busy)return;
+ hideSaveModal();
  releaseResult();
  if(photo){revoke(photo.url);photo.bitmap.close();photo=null;}
  $('before').removeAttribute('src');$('after').removeAttribute('src');$('file').value='';
@@ -144,11 +145,90 @@ async function compress(accepted=null){
   }
  }catch(error){emit('compression_error',{error_code:error.message});failure(error.message);}finally{if(canvas){canvas.width=1;canvas.height=1;}setBusy(false);}
 }
+// ---------------------------------------------------------------- saving a photo
+// On a phone a plain <a download> lands in Files/Downloads, not in Photos (iOS) or the
+// gallery (Android). Only the share sheet — or a long-press on a shown image — reaches the
+// photo library, so a mobile environment takes that route first (#7).
+function isMobileEnv(){
+ const coarse=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
+ const mobileUa=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
+ return coarse||mobileUa;
+}
+function canShareFile(file){
+ if(!file||!isMobileEnv())return false;
+ if(typeof navigator.share!=='function'||typeof navigator.canShare!=='function')return false;
+ try{return !!navigator.canShare({files:[file]});}catch{return false;}
+}
+// result.blob already exists: the File is built without awaiting anything so the share
+// sheet opens inside the click's own call stack (iOS drops the gesture after an await).
+function createFile(blob,name){
+ try{return new File([blob],name,{type:'image/jpeg'});}catch{return null;}
+}
+function saveName(){return result.original?'framefit-original.jpg':'framefit-compressed.jpg';}
+function downloadFile(name){
+ const link=document.createElement('a');
+ link.href=result.url;link.download=name;
+ document.body.append(link);link.click();link.remove();
+}
+// One download_attempt per task: a share sheet the user closed is not a save.
+function recordSave(method){
+ if(!result||!photo?.task)return;
+ const firstMet=result.blob.size<=photo.task.firstLimit;
+ emit('download_attempt',{save_method:method,first_limit_met:firstMet,current_limit_met:true,resized:result.resized,primary_eligible:firstMet&&!photo.task.alreadySmall,first_download_attempt:!photo.task.downloaded});
+ photo.task.downloaded=true;
+}
+let saveModalFocus=null;
+function showSaveModal(file,name){
+ if(!result)return;
+ saveModalFocus=document.activeElement;
+ $('save-modal-img').src=result.url;
+ $('save-modal-img').alt=name;
+ $('save-modal-share').hidden=!canShareFile(file);
+ $('save-modal').hidden=false;
+ document.documentElement.classList.add('modal-open');
+ try{$('save-modal-close').focus({preventScroll:true});}catch{$('save-modal-close').focus();}
+}
+function hideSaveModal(){
+ if($('save-modal').hidden)return;
+ $('save-modal').hidden=true;
+ $('save-modal-img').removeAttribute('src');$('save-modal-img').alt='';
+ document.documentElement.classList.remove('modal-open');
+ const focus=saveModalFocus;saveModalFocus=null;
+ if(focus&&document.contains(focus)){try{focus.focus({preventScroll:true});}catch{focus.focus();}}
+}
+// No usable share sheet (in-app browser, older engine): keep the download and open the
+// long-press preview so the photo can still reach the library.
+function fallbackSave(file,name){
+ if(!result)return;
+ downloadFile(name);recordSave('preview_modal');showSaveModal(file,name);
+}
+function shareOrFallback(file,name){
+ const photoAtClick=photo;
+ const current=()=>photo===photoAtClick&&!!result;
+ let shared;
+ try{shared=navigator.share({files:[file],title:'FrameFit'});}
+ catch(error){
+  if(error&&error.name==='AbortError')return;
+  if(current())fallbackSave(file,name);return;
+ }
+ if(shared&&typeof shared.then==='function'){
+  shared.then(()=>{
+   if(!current())return;
+   recordSave('share');state('shareDone');
+  },error=>{
+   // The user closed the share sheet: no error, no modal, no attempt recorded.
+   if(error&&error.name==='AbortError')return;
+   if(current())fallbackSave(file,name);
+  });
+ }else{
+  recordSave('share');state('shareDone');
+ }
+}
 $('file').addEventListener('change',e=>load([...e.target.files]));
 $('drop').addEventListener('dragover',e=>{e.preventDefault();if(!busy)$('drop').classList.add('dragging');});
 $('drop').addEventListener('dragleave',()=>$('drop').classList.remove('dragging'));
 $('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('dragging');load([...e.dataTransfer.files]);});
-function targetChanged(){if(busy)return;releaseResult();$('after').removeAttribute('src');errorKey=null;if(photo)state('changed');else render();}
+function targetChanged(){if(busy)return;hideSaveModal();releaseResult();$('after').removeAttribute('src');errorKey=null;if(photo)state('changed');else render();}
 $('target').addEventListener('input',()=>{targetKind='custom';targetChanged();});
 for(const button of document.querySelectorAll('[data-kb]'))button.addEventListener('click',()=>{$('target').value=button.dataset.kb;targetKind=button.dataset.kb;targetChanged();});
 $('compress').addEventListener('click',()=>compress());
@@ -157,12 +237,27 @@ $('decline-resize').addEventListener('click',()=>{offer=null;state('declined');}
 $('reset').addEventListener('click',()=>{reset();$('file').focus();});
 $('download').addEventListener('click',()=>{
  if(busy||!result||result.blob.size>limit())return;
- const firstMet=result.blob.size<=photo.task.firstLimit;
- emit('download_attempt',{first_limit_met:firstMet,current_limit_met:true,resized:result.resized,primary_eligible:firstMet&&!photo.task.alreadySmall,first_download_attempt:!photo.task.downloaded});
- photo.task.downloaded=true;
- const link=document.createElement('a');link.href=result.url;link.download=result.original?'framefit-original.jpg':'framefit-compressed.jpg';
- document.body.append(link);link.click();link.remove();
+ const name=saveName(),mobile=isMobileEnv(),file=createFile(result.blob,name);
+ if(mobile&&canShareFile(file)){shareOrFallback(file,name);return;}
+ downloadFile(name);
+ recordSave(mobile?'preview_modal':'download');
+ if(mobile)showSaveModal(file,name);
 });
+$('save-modal-close').addEventListener('click',()=>hideSaveModal());
+$('save-modal').addEventListener('click',event=>{if(event.target===$('save-modal'))hideSaveModal();});
+$('save-modal-download').addEventListener('click',()=>{if(busy||!result)return;downloadFile(saveName());});
+$('save-modal-share').addEventListener('click',()=>{
+ if(!result)return;
+ const name=saveName(),file=createFile(result.blob,name);
+ if(!canShareFile(file))return;
+ // A tap inside the modal is a fresh user activation, so the sheet can open again.
+ try{
+  const shared=navigator.share({files:[file],title:'FrameFit'});
+  if(shared&&typeof shared.then==='function')shared.then(()=>{hideSaveModal();state('shareDone');},()=>{/* sheet closed — keep the modal */});
+  else{hideSaveModal();state('shareDone');}
+ }catch{/* Keep the preview so saving by long-press is still possible. */}
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('save-modal').hidden)hideSaveModal();});
 $('language').addEventListener('click',()=>setLanguage(language==='ko'?'en':'ko'));
 // A restored bfcache document would hold a closed bitmap and revoked URLs.
 // Reload discards any suspended compression callbacks and starts a new task.

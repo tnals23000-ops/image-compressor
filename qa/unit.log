@@ -1,37 +1,37 @@
 
-> s002-framefit@0.2.0 test
+> s002-framefit@0.3.0 test
 > node --test tests/core.test.mjs
 
 TAP version 13
 # Subtest: target is decimal KB and bounded integer, not KiB or free text
 ok 1 - target is decimal KB and bounded integer, not KiB or free text
   ---
-  duration_ms: 0.971183
+  duration_ms: 0.97709
   ...
 # Subtest: JPEG header validates real markers and caps pixels before decode
 ok 2 - JPEG header validates real markers and caps pixels before decode
   ---
-  duration_ms: 1.102682
+  duration_ms: 1.103825
   ...
 # Subtest: format detection accepts JPEG, PNG, WebP and HEIC by magic bytes, not file extension
 ok 3 - format detection accepts JPEG, PNG, WebP and HEIC by magic bytes, not file extension
   ---
-  duration_ms: 1.022382
+  duration_ms: 1.011998
   ...
 # Subtest: PNG dimensions are read from IHDR before decode and the pixel cap applies
 ok 4 - PNG dimensions are read from IHDR before decode and the pixel cap applies
   ---
-  duration_ms: 0.24387
+  duration_ms: 0.265281
   ...
 # Subtest: analytics no-op and a failing adapter cannot break the task
 ok 5 - analytics no-op and a failing adapter cannot break the task
   ---
-  duration_ms: 0.233394
+  duration_ms: 0.235983
   ...
 # Subtest: analytics permits only known events and bounded fields, no filenames or EXIF
 ok 6 - analytics permits only known events and bounded fields, no filenames or EXIF
   ---
-  duration_ms: 0.192496
+  duration_ms: 0.198011
   ...
 1..6
 # tests 6
@@ -41,4 +41,9 @@ ok 6 - analytics permits only known events and bounded fields, no filenames or E
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 84.939972
+# duration_ms 97.148553
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

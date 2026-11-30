@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.3.0 · 2026-11-30 · Mobile gallery save (iOS + Android): share sheet first, preview modal fallback
+
+- Issue #7: 사용자가 아이폰에서 공개 프리뷰를 직접 써 보고 "사진첩으로 저장되지 않고 파일(다운로드) 앱으로 빠진다"고 알렸다. 같은 날 추가 지시로 **아이폰·안드로이드 모두 모바일은 사진첩(갤러리) 저장**을 기본으로 하도록 범위를 넓혔다.
+- **모바일 저장 경로**: 모바일 환경(`navigator.matchMedia('(pointer: coarse)')` 또는 `iPhone|iPad|iPod|Android` UA)에서는 `#download` 클릭의 **같은 동기 call stack**에서 이미 만들어 둔 `result.blob`으로 `File`을 만들고, `navigator.canShare({files:[file]})`가 참이면 `navigator.share({files:[file]})`를 동기 호출한다. 비동기 콜백으로 넘어가면 iOS가 user activation을 만료시켜 공유 시트가 열리지 않는다(S001 `exportImage`에서 확인한 제약).
+- **조용한 취소**: 사용자가 공유 시트를 닫아 `share` promise가 `AbortError`로 거절되면 오류·모달·`download_attempt` 없이 조용히 끝난다.
+- **폴백 미리보기 모달**: 공유 시트를 쓸 수 없거나(`canShare` 거짓, 구형 엔진, 인앱 브라우저) `AbortError` 외 오류로 열리지 않으면 기존 `<a download>`를 그대로 실행하고 **저장 미리보기 모달**을 연다 — 압축 결과를 크게 띄우고 "길게 눌러 '사진에 저장'" 안내, `공유 시트 열기`(새 user activation으로 재시도), `파일로 다운로드`, `닫기`. Escape·배경 탭으로 닫히고 이전 포커스로 돌아간다.
+- **데스크톱 무변경**: 비모바일 환경은 기존 즉시 `<a download>` 그대로이며 `navigator.share`를 호출하지 않는다(회귀 테스트로 고정).
+- **계측**: `download_attempt`에 `save_method`(`share`/`preview_modal`/`download`) enum 1개만 추가했다. 한 작업의 한도 충족 저장 시도는 한 번만 세고, 공유 시트 취소는 시도로 세지 않는다. 기존 필드·화이트리스트·no-op 기본값은 그대로다.
+- **문구**: 모달 제목·안내·버튼과 공유 완료 상태를 한/영 사전에 추가했다. 한국어 정적 HTML이 원본이다.
+- **테스트**: 새 동작을 실패 테스트로 먼저 고정했다(`tests/browser/mobile-save.spec.js` 9건). ① 데스크톱 회귀(공유 0회·모달 없음) ② 390px `pointer: coarse`에서 클릭 핸들러 call stack 안 동기 `navigator.share`(핸들러 반환 전 호출 여부·user activation을 기록) ③ `AbortError` 조용한 종료 ④ 인앱 브라우저형 실패 → 다운로드+모달, Escape·배경 닫기 ⑤ 모달의 공유 재시도 ⑥ 공유 시트가 아예 없을 때 모달만 ⑦ **Android UA** 공유 경로 ⑧ Android UA + 공유 시트 없음 → 모달 ⑨ 원본 유지 JPEG의 공유 파일명. 기존 스펙 4개는 모바일에서 열리는 모달을 닫고 이어 가도록만 고쳤다.
+- 검증 결과와 환경 한계는 [docs/verification.md](docs/verification.md)를 따른다. `navigator.share`는 Chromium에서 모킹했으므로 **실제 iPhone/Android의 공유 시트 → 사진첩 저장은 미검증**이다.
+
 ## 0.2.0 · 2026-11-30 · Korean default, Helvetica, PNG/WebP/HEIC input
 
 - Issue #5: 공개 프리뷰 실사용 피드백 반영. 브랜치 `pickle/s002-helvetica-format-ko`.

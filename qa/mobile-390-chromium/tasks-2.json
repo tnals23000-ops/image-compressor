@@ -1,0 +1,115 @@
+{
+  "project": "mobile-390-chromium",
+  "part": 2,
+  "browserVersion": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fixtureKind": "synthetic; no real faces or target users",
+  "tasks": 5,
+  "verified": 5,
+  "primaryEligibleTasks": 2,
+  "p95Ms": 1570.6691909999936,
+  "timingDefinition": "click Compress to verified result UI, including automated explicit resize accepts; local QA only, not production p95",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/?qa=1",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/style.css",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/app.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/core.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/i18n.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4173/src/analytics.js",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "errors": [],
+  "rows": [
+    {
+      "id": "tiny",
+      "targetKB": 50,
+      "inputBytes": 10557,
+      "outputBytes": 10557,
+      "width": 120,
+      "height": 80,
+      "accepted": [],
+      "originalUnchanged": true,
+      "elapsedMs": 73.50411899999744,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "small-original",
+      "targetKB": 100,
+      "inputBytes": 3686,
+      "outputBytes": 3686,
+      "width": 200,
+      "height": 150,
+      "accepted": [],
+      "originalUnchanged": true,
+      "elapsedMs": 75.89810700000089,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "exif-rotated",
+      "targetKB": 100,
+      "inputBytes": 233427,
+      "outputBytes": 99356,
+      "width": 400,
+      "height": 600,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 182.30852700000105,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "exif-original",
+      "targetKB": 50,
+      "inputBytes": 10622,
+      "outputBytes": 10622,
+      "width": 80,
+      "height": 120,
+      "accepted": [],
+      "originalUnchanged": true,
+      "elapsedMs": 73.63146499999857,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    },
+    {
+      "id": "20mp-boundary",
+      "targetKB": 200,
+      "inputBytes": 352280,
+      "outputBytes": 185135,
+      "width": 5000,
+      "height": 4000,
+      "accepted": [],
+      "originalUnchanged": false,
+      "elapsedMs": 1570.6691909999936,
+      "verified": true,
+      "visualQuality": "synthetic only; human face/readability review pending"
+    }
+  ]
+}

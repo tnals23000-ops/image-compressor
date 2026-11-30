@@ -1,6 +1,6 @@
 {
   "config": {
-    "configFile": "/workspace/work/image-compressor/playwright.config.js",
+    "configFile": "/workspace/work/image-compressor/.crash.config.mjs",
     "rootDir": "/workspace/work/image-compressor/tests/browser",
     "forbidOnly": false,
     "fullyParallel": false,
@@ -74,7 +74,7 @@
     "workers": 1,
     "webServer": {
       "command": "npm start",
-      "url": "http://127.0.0.1:4197",
+      "url": "http://127.0.0.1:4173",
       "reuseExistingServer": false
     }
   },
@@ -101,12 +101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7360,
+                  "duration": 2865,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:51:47.107Z",
+                  "startTime": "2026-11-30T16:04:11.959Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -116,7 +116,7 @@
           ],
           "id": "a510cc93a867214a2ea0-9c159b61c57aef66ddd6",
           "file": "app.spec.js",
-          "line": 6,
+          "line": 7,
           "column": 1
         },
         {
@@ -135,12 +135,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7133,
+                  "duration": 2820,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:51:54.995Z",
+                  "startTime": "2026-11-30T16:04:15.095Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -150,7 +150,7 @@
           ],
           "id": "a510cc93a867214a2ea0-34a9dbfbcaf91e1c2da0",
           "file": "app.spec.js",
-          "line": 34,
+          "line": 36,
           "column": 1
         },
         {
@@ -169,12 +169,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7458,
+                  "duration": 2439,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:02.143Z",
+                  "startTime": "2026-11-30T16:04:17.926Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -184,7 +184,7 @@
           ],
           "id": "a510cc93a867214a2ea0-f9d5042822c382b7c8ab",
           "file": "app.spec.js",
-          "line": 46,
+          "line": 48,
           "column": 1
         },
         {
@@ -203,12 +203,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6864,
+                  "duration": 1723,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:09.613Z",
+                  "startTime": "2026-11-30T16:04:20.377Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -218,7 +218,7 @@
           ],
           "id": "a510cc93a867214a2ea0-83a62f29bc311d04a056",
           "file": "app.spec.js",
-          "line": 52,
+          "line": 54,
           "column": 1
         },
         {
@@ -237,12 +237,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5504,
+                  "duration": 3998,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:53:44.885Z",
+                  "startTime": "2026-11-30T16:05:03.557Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -252,7 +252,7 @@
           ],
           "id": "a510cc93a867214a2ea0-bc04fd9f294f33d82bac",
           "file": "app.spec.js",
-          "line": 6,
+          "line": 7,
           "column": 1
         },
         {
@@ -271,12 +271,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4125,
+                  "duration": 1823,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:53:50.932Z",
+                  "startTime": "2026-11-30T16:05:07.812Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -286,7 +286,7 @@
           ],
           "id": "a510cc93a867214a2ea0-37d9e04271ed46c395ee",
           "file": "app.spec.js",
-          "line": 34,
+          "line": 36,
           "column": 1
         },
         {
@@ -305,12 +305,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5063,
+                  "duration": 2507,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:53:55.067Z",
+                  "startTime": "2026-11-30T16:05:09.643Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -320,7 +320,7 @@
           ],
           "id": "a510cc93a867214a2ea0-a142fc3c8b8945b16e53",
           "file": "app.spec.js",
-          "line": 46,
+          "line": 48,
           "column": 1
         },
         {
@@ -339,12 +339,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4035,
+                  "duration": 1646,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:00.143Z",
+                  "startTime": "2026-11-30T16:05:12.161Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -354,7 +354,7 @@
           ],
           "id": "a510cc93a867214a2ea0-b2cd607c21310d17b43b",
           "file": "app.spec.js",
-          "line": 52,
+          "line": 54,
           "column": 1
         }
       ]
@@ -381,12 +381,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4117,
+                  "duration": 316,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:16.555Z",
+                  "startTime": "2026-11-30T16:04:22.129Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -396,7 +396,7 @@
           ],
           "id": "a40928a473a8525e9bcd-04d068d757c457757bb7",
           "file": "i18n-format.spec.js",
-          "line": 42,
+          "line": 45,
           "column": 1
         },
         {
@@ -415,12 +415,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10463,
+                  "duration": 5262,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:20.681Z",
+                  "startTime": "2026-11-30T16:04:22.455Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -430,7 +430,7 @@
           ],
           "id": "a40928a473a8525e9bcd-8724937173248574f27f",
           "file": "i18n-format.spec.js",
-          "line": 65,
+          "line": 68,
           "column": 1
         },
         {
@@ -449,12 +449,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5183,
+                  "duration": 476,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:31.233Z",
+                  "startTime": "2026-11-30T16:04:27.730Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -464,7 +464,7 @@
           ],
           "id": "a40928a473a8525e9bcd-5a7bc7b466aaf7cf9356",
           "file": "i18n-format.spec.js",
-          "line": 84,
+          "line": 87,
           "column": 1
         },
         {
@@ -483,12 +483,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2430,
+                  "duration": 316,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:36.425Z",
+                  "startTime": "2026-11-30T16:04:28.217Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -498,7 +498,7 @@
           ],
           "id": "a40928a473a8525e9bcd-472a6d382f486397bc63",
           "file": "i18n-format.spec.js",
-          "line": 103,
+          "line": 106,
           "column": 1
         },
         {
@@ -517,12 +517,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1832,
+                  "duration": 317,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:04.213Z",
+                  "startTime": "2026-11-30T16:05:13.841Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -532,7 +532,7 @@
           ],
           "id": "a40928a473a8525e9bcd-0dcc7374d31eb7cd1453",
           "file": "i18n-format.spec.js",
-          "line": 42,
+          "line": 45,
           "column": 1
         },
         {
@@ -551,12 +551,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7994,
+                  "duration": 5132,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:06.055Z",
+                  "startTime": "2026-11-30T16:05:14.168Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -566,7 +566,7 @@
           ],
           "id": "a40928a473a8525e9bcd-0d9f9c1e01e7f0faf70d",
           "file": "i18n-format.spec.js",
-          "line": 65,
+          "line": 68,
           "column": 1
         },
         {
@@ -585,12 +585,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2374,
+                  "duration": 484,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:14.118Z",
+                  "startTime": "2026-11-30T16:05:19.308Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -600,7 +600,7 @@
           ],
           "id": "a40928a473a8525e9bcd-d145c4c4403e495e6fd3",
           "file": "i18n-format.spec.js",
-          "line": 84,
+          "line": 87,
           "column": 1
         },
         {
@@ -619,12 +619,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1502,
+                  "duration": 265,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:16.500Z",
+                  "startTime": "2026-11-30T16:05:19.803Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -634,7 +634,807 @@
           ],
           "id": "a40928a473a8525e9bcd-156f8a459f939b75c378",
           "file": "i18n-format.spec.js",
-          "line": 103,
+          "line": 106,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mobile-save.spec.js",
+      "file": "mobile-save.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "desktop click downloads at once: no share call, no preview modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:28.555Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-0a0cec26dcff26d33d65",
+          "file": "mobile-save.spec.js",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "phone (pointer: coarse) calls the share sheet synchronously so the image lands in Photos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile 390px project",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 58,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 58,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:29.909Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile 390px project",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 58,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-616810de274eb67d1bef",
+          "file": "mobile-save.spec.js",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "closing the share sheet is silent: no error, no modal, no download attempt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile 390px project",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 79,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 68,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:29.996Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile 390px project",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 79,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-577f3e3a5c193bcbdb1f",
+          "file": "mobile-save.spec.js",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "a share sheet that cannot open falls back to download plus long-press preview modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile 390px project",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 94,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:30.080Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile 390px project",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 94,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-07aff0f6bca383416854",
+          "file": "mobile-save.spec.js",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "the modal share button retries the share sheet with a fresh activation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile 390px project",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 121,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 68,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:30.271Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile 390px project",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 121,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-01bc867f58773d8a4d25",
+          "file": "mobile-save.spec.js",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "without a share sheet the modal offers long-press, file download and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile 390px project",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 137,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 53,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:30.363Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile 390px project",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 137,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-82aa5269d56c3cead79a",
+          "file": "mobile-save.spec.js",
+          "line": 136,
+          "column": 1
+        },
+        {
+          "title": "Android UA uses the same share path to the gallery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2857,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:30.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-0d2dbfb81d2827700c78",
+          "file": "mobile-save.spec.js",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "Android UA without a share sheet still reaches the gallery through the modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:33.303Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-04640f5753af0308531e",
+          "file": "mobile-save.spec.js",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "an already-small JPEG keeps its original file name in the share sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile 390px project",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 199,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 52,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:34.928Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile 390px project",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 199,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-099137ee52f17352b67a",
+          "file": "mobile-save.spec.js",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "desktop click downloads at once: no share call, no preview modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "desktop-only regression",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 44,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 50,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:20.091Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "desktop-only regression",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 44,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-1f95c12be46f866d83c4",
+          "file": "mobile-save.spec.js",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "phone (pointer: coarse) calls the share sheet synchronously so the image lands in Photos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:20.154Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-5e9f3eb043d95fad2ac5",
+          "file": "mobile-save.spec.js",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "closing the share sheet is silent: no error, no modal, no download attempt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:22.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-747847d1e5ec31be2e5f",
+          "file": "mobile-save.spec.js",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "a share sheet that cannot open falls back to download plus long-press preview modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:25.283Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-c1a13c7a14cf65aa9ea7",
+          "file": "mobile-save.spec.js",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "the modal share button retries the share sheet with a fresh activation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:26.865Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-d957690e8c749e818010",
+          "file": "mobile-save.spec.js",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "without a share sheet the modal offers long-press, file download and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:28.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-f037aa8869cc808712ae",
+          "file": "mobile-save.spec.js",
+          "line": 136,
+          "column": 1
+        },
+        {
+          "title": "Android UA uses the same share path to the gallery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "run once",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 155,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 1,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:29.695Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "run once",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 155,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-678373febae40ae5bdf7",
+          "file": "mobile-save.spec.js",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "Android UA without a share sheet still reaches the gallery through the modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "run once",
+                  "location": {
+                    "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                    "line": 179,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 1,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:29.705Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "run once",
+                      "location": {
+                        "file": "/workspace/work/image-compressor/tests/browser/mobile-save.spec.js",
+                        "line": 179,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-5bbf4aa07fc4d1f679e3",
+          "file": "mobile-save.spec.js",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "an already-small JPEG keeps its original file name in the share sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:29.713Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64dcd214714e65bc387f-12bb9c69b4593e6f90f6",
+          "file": "mobile-save.spec.js",
+          "line": 198,
           "column": 1
         }
       ]
@@ -646,12 +1446,12 @@
       "line": 0,
       "specs": [
         {
-          "title": "20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, network and measured timings",
+          "title": "15 fixed valid JPEG tasks (landscape, portrait, high detail): real saved bytes, consented resolution, EXIF, network and measured timings",
           "ok": true,
           "tags": [],
           "tests": [
             {
-              "timeout": 240000,
+              "timeout": 180000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "desktop-chromium",
@@ -661,16 +1461,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 40190,
+                  "duration": 13185,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "{\"project\":\"desktop-chromium\",\"tasks\":20,\"verified\":20,\"p95Ms\":577.8430290000033}\n"
+                      "text": "{\"project\":\"desktop-chromium\",\"part\":1,\"tasks\":15,\"verified\":15,\"p95Ms\":422.90942299999733}\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:52:38.995Z",
+                  "startTime": "2026-11-30T16:04:35.006Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -678,9 +1478,47 @@
               "status": "expected"
             }
           ],
-          "id": "ae03d26de3effc210ade-1f6e8ae32cff3b350e35",
+          "id": "ae03d26de3effc210ade-d07d179568ba628434ab",
           "file": "verification.spec.js",
-          "line": 15,
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "5 fixed valid JPEG tasks (tiny, original, EXIF orientation, 20MP boundary): real saved bytes, consented resolution, EXIF, network and measured timings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4434,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"project\":\"desktop-chromium\",\"part\":2,\"tasks\":5,\"verified\":5,\"p95Ms\":1446.1570420000062}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:04:48.205Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae03d26de3effc210ade-fb012fb74e4e1853815a",
+          "file": "verification.spec.js",
+          "line": 97,
           "column": 1
         },
         {
@@ -699,12 +1537,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8305,
+                  "duration": 2171,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:53:19.198Z",
+                  "startTime": "2026-11-30T16:04:52.652Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -714,7 +1552,7 @@
           ],
           "id": "ae03d26de3effc210ade-fc0dc2151337e7e8823a",
           "file": "verification.spec.js",
-          "line": 82,
+          "line": 104,
           "column": 1
         },
         {
@@ -733,12 +1571,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5912,
+                  "duration": 1788,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:53:27.514Z",
+                  "startTime": "2026-11-30T16:04:54.831Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -748,7 +1586,7 @@
           ],
           "id": "ae03d26de3effc210ade-84416b8ea72c2319df28",
           "file": "verification.spec.js",
-          "line": 106,
+          "line": 128,
           "column": 1
         },
         {
@@ -767,12 +1605,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4172,
+                  "duration": 400,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:53:33.434Z",
+                  "startTime": "2026-11-30T16:04:56.629Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -782,16 +1620,16 @@
           ],
           "id": "ae03d26de3effc210ade-5024bc262dbb689463ed",
           "file": "verification.spec.js",
-          "line": 112,
+          "line": 134,
           "column": 1
         },
         {
-          "title": "20 fixed valid JPEG tasks: real saved bytes, consented resolution, EXIF, network and measured timings",
+          "title": "15 fixed valid JPEG tasks (landscape, portrait, high detail): real saved bytes, consented resolution, EXIF, network and measured timings",
           "ok": true,
           "tags": [],
           "tests": [
             {
-              "timeout": 240000,
+              "timeout": 180000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "mobile-390-chromium",
@@ -801,16 +1639,16 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 33685,
+                  "duration": 13890,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "{\"project\":\"mobile-390-chromium\",\"tasks\":20,\"verified\":20,\"p95Ms\":512.0613599999997}\n"
+                      "text": "{\"project\":\"mobile-390-chromium\",\"part\":1,\"tasks\":15,\"verified\":15,\"p95Ms\":337.5546919999979}\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:18.213Z",
+                  "startTime": "2026-11-30T16:05:31.204Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -818,9 +1656,47 @@
               "status": "expected"
             }
           ],
-          "id": "ae03d26de3effc210ade-e7bd4de6979fb7f14bd4",
+          "id": "ae03d26de3effc210ade-42391452d16fc4cc8058",
           "file": "verification.spec.js",
-          "line": 15,
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "5 fixed valid JPEG tasks (tiny, original, EXIF orientation, 20MP boundary): real saved bytes, consented resolution, EXIF, network and measured timings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5185,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"project\":\"mobile-390-chromium\",\"part\":2,\"tasks\":5,\"verified\":5,\"p95Ms\":1570.6691909999936}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:05:45.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae03d26de3effc210ade-e9a73c78cc99ecc5d217",
+          "file": "verification.spec.js",
+          "line": 97,
           "column": 1
         },
         {
@@ -839,12 +1715,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5315,
+                  "duration": 2166,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:51.910Z",
+                  "startTime": "2026-11-30T16:05:50.297Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -854,7 +1730,7 @@
           ],
           "id": "ae03d26de3effc210ade-fbc99450954affa98ac7",
           "file": "verification.spec.js",
-          "line": 82,
+          "line": 104,
           "column": 1
         },
         {
@@ -873,12 +1749,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4510,
+                  "duration": 1680,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:54:57.233Z",
+                  "startTime": "2026-11-30T16:05:52.472Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -888,7 +1764,7 @@
           ],
           "id": "ae03d26de3effc210ade-93d63946e8a012d433e8",
           "file": "verification.spec.js",
-          "line": 106,
+          "line": 128,
           "column": 1
         },
         {
@@ -907,12 +1783,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2752,
+                  "duration": 477,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T13:55:01.751Z",
+                  "startTime": "2026-11-30T16:05:54.164Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -922,7 +1798,7 @@
           ],
           "id": "ae03d26de3effc210ade-776d6cf056713e270983",
           "file": "verification.spec.js",
-          "line": 112,
+          "line": 134,
           "column": 1
         }
       ]
@@ -930,10 +1806,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T13:51:44.074Z",
-    "duration": 205072.07299999997,
-    "expected": 24,
-    "skipped": 0,
+    "startTime": "2026-11-30T16:04:08.008Z",
+    "duration": 111765.176,
+    "expected": 35,
+    "skipped": 9,
     "unexpected": 0,
     "flaky": 0
   }
