@@ -1,6 +1,47 @@
-export const ko={eyebrow:'사진 한 장, 필요한 용량만큼.',heading:'제출할 사진을<br>딱 맞는 용량으로.',lede:'100KB 제한 앞에서 막혔나요? 먼저 픽셀 크기를 유지해 압축하고, 원할 때만 해상도를 줄이세요.',stamp:'브라우저 안에서 처리',stampSub:'사진은 여기 머물러요.',chooseTitle:'JPEG 사진 선택',choose:'JPEG 사진 고르기',dropHint:'또는 여기에 놓으세요 · 최대 10MB / 20MP',supported:'JPEG 한 장만 지원해요. PNG·HEIC·PDF는 제외됩니다.',targetTitle:'목표 용량 설정',custom:'직접 입력하기',unit:'10~1000 정수. 1KB = 1,000바이트. 목표 이하로 맞춥니다.',compress:'JPEG 압축하기 ↘',local:'사진 업로드·가입·서버 처리 없이 이용하세요.',resultTitle:'비교하고 저장하기',empty:'선택한 사진의 압축 전후를 여기서 확인하세요.',before:'압축 전',after:'압축 후',notYet:'아직 압축하지 않았어요',lossy:'JPEG 압축은 손실 압축입니다. 얼굴·글자·세부 무늬를 꼭 확인하세요. 픽셀 크기만으로 화질이나 접수 승인을 보장하지 않습니다.',resizeTitle:'픽셀 크기를 줄여볼까요?',resizeBody:'화질 조정만으로는 목표 용량에 도달하지 못했어요. 이번 제안의 크기로는 아직 줄이지 않았습니다. 제출처의 최소 픽셀 크기를 먼저 확인하세요.',acceptResize:'이 크기에 동의하고 압축하기',declineResize:'픽셀 유지 — 목표 용량 바꾸기',download:'JPEG 내려받기 ↓',reset:'새 사진으로 시작하기',saveHelp:'내려받기는 저장을 시작하는 동작입니다. 저장한 JPEG를 열어 제출 조건을 확인하세요.',guideLabel:'제출하기 전에',guideTitle:'용량은 작게.<br>조건은 분명하게.',faq1:'KB는 파일 용량, 픽셀은 사진 크기예요.',faq1body:'600 × 800 사진도 파일 용량은 다양할 수 있어요. 표시 방향을 바로잡은 크기에서 화질부터 조정합니다. 부족하면 작은 크기를 제안하지만 자동으로 축소하지 않아요.',faq2:'메타데이터는 어떻게 되나요?',faq2body:'다시 인코딩한 JPEG는 위치 등 원본 EXIF 메타데이터를 복사하지 않습니다. 이미 작은 원본을 그대로 내려받으면 메타데이터도 유지됩니다. 압축 전 사진 방향을 반영해요.',faq3:'사진은 어디로 가나요?',faq3body:'이 버전은 브라우저 탭 안에서 사진을 처리합니다. 사진 업로드, 외부 폰트, 광고, 실서비스 분석 도구가 없습니다. 측정 연결은 기본 비활성이고 개발 QA만 메모리 이벤트를 사용합니다. 실제 이용자 통계가 아니에요. 탭을 닫으면 메모리의 사진도 사라집니다.',faq4:'모든 사진을 맞출 수는 없나요?',faq4body:'세부 무늬가 많으면 더 많은 용량이 필요해요. 화질을 계속 낮추기보다는 정한 하한에서 멈춥니다. 목표 용량을 높이거나 제안 크기에 동의해 주세요. 사진 자르기·증명사진 규격 판정·접수 승인 보장은 하지 않습니다.',contact:'문제 알려주기 (개인 사진은 첨부하지 마세요)'};
+// Interface copy. Every string is plain text (no HTML entities) for text nodes;
+// the few heading strings use <br> and are applied with innerHTML by app.js.
+// Korean is also the static default in index.html so the first paint is Korean.
+export const en={
+ eyebrow:'ONE PHOTO. YOUR SIZE LIMIT.',
+ heading:'A photo that<br>fits the form.',
+ lede:'Aim for 100KB, not another upload error. Keep your pixel dimensions first. Resize only when you choose.',
+ stamp:'LOCAL PROCESSING',
+ stampSub:'Your photo stays here.',
+ chooseTitle:'Choose your photo',
+ choose:'Choose a photo',
+ dropHint:'or drop one here · up to 10MB / 20MP',
+ supported:'JPEG, PNG and WebP supported. HEIC when your browser can read it. Always saved as JPEG.',
+ targetTitle:'Set the size limit',
+ custom:'Or enter a limit',
+ unit:'10–1000, whole numbers. 1KB = 1,000 bytes. Output at or below your limit.',
+ compress:'Compress to JPEG ↘',
+ local:'No photo uploads. No account. No server processing.',
+ resultTitle:'Compare & download',
+ before:'Before',
+ after:'After',
+ notYet:'Not compressed yet',
+ lossy:'JPEG compression is lossy. Inspect faces, text and fine detail before using the file. Pixel dimensions alone do not guarantee quality or acceptance.',
+ resizeTitle:'Need a smaller pixel size?',
+ resizeBody:'Quality adjustment alone didn’t meet your limit. Nothing has been resized for this offer. Check your form’s minimum dimensions before accepting.',
+ acceptResize:'Accept this size & compress',
+ declineResize:'Keep pixels — change limit instead',
+ download:'Download JPEG ↓',
+ reset:'Start a new photo',
+ saveHelp:'Download starts a file save. Open the saved JPEG and check your form’s requirements.',
+ guideLabel:'BEFORE YOU SUBMIT',
+ guideTitle:'Small file.<br>Clear expectations.',
+ faq1:'KB is file size. Pixels are dimensions.',
+ faq1body:'A 600 × 800 photo can have many different file sizes. PNG and WebP sources are re-encoded to JPEG when saved. We first adjust JPEG quality at its displayed, correctly oriented dimensions. If that isn’t enough, we offer a smaller size — never an automatic resize.',
+ faq2:'What happens to metadata?',
+ faq2body:'Re-encoded JPEGs do not copy the original EXIF metadata, including location. An already-small JPEG original can be downloaded unchanged: its original metadata stays. Orientation is applied before compression.',
+ faq3:'Where does my photo go?',
+ faq3body:'This version processes photos in this browser tab. JPEG, PNG and WebP stay local, and HEIC is read only when your browser can decode it. There are no photo uploads, third-party fonts, ads or live analytics. Measurement hooks are inactive by default; developer QA uses memory-only events, not aggregate user analytics. Closing the tab clears the in-memory photo.',
+ faq4:'Why can’t every photo fit?',
+ faq4body:'Detailed images need more bytes. We stop lowering quality at a conservative floor rather than promise a readable result. Choose a larger limit or explicitly accept smaller dimensions. This tool does not crop, validate ID requirements or guarantee a successful submission.',
+ contact:'Report a problem (don’t attach private photos)'
+};
 export const messages={
  // Validation and processing errors always replace the working status.
- en:{failed:'Not completed. Check the message below and try again.',ready:'Photo ready. Choose a limit, then compress.',working:'Compressing locally… please keep this tab open.',reading:'Checking JPEG…',success:'Within your current limit. Inspect the preview before saving.',original:'Already below the limit. Original is available unchanged.',offered:'Limit not reached at these dimensions. Resize is optional.',declined:'Pixel size kept. Try a larger size limit, or choose a different photo.',changed:'Limit changed. Compress again to verify the result.',unchanged:'Pixel dimensions unchanged',resized:'Pixel dimensions changed with your consent',retained:'Original unchanged — original metadata retained.',removed:'Re-encoded JPEG — original EXIF metadata not copied.',saved:'smaller',proposal:'Proposed size',first:'First target',target:'Enter a whole number from 10 to 1000KB.',unsupported:'Only JPEG/JPG is supported. Choose another photo.',corrupt:'This JPEG cannot be decoded. Choose a valid, undamaged JPEG.',size:'This file is over 10MB. Choose a smaller JPEG.',pixels:'This photo exceeds 20 megapixels. Choose a smaller JPEG.',memory:'The browser could not process this photo. Try a smaller JPEG or close other tabs.',batch:'Choose just one JPEG at a time.'},
- ko:{failed:'완료하지 못했어요. 아래 안내를 확인하고 다시 시도하세요.',ready:'사진을 확인했어요. 목표 용량을 정하고 압축하세요.',working:'브라우저에서 압축 중이에요… 탭을 유지해 주세요.',reading:'JPEG 사진 확인 중…',success:'현재 목표 용량 이하예요. 저장 전에 미리보기를 확인하세요.',original:'이미 목표 용량 이하예요. 원본 그대로 저장할 수 있어요.',offered:'이 픽셀 크기로는 목표에 도달하지 못했어요. 축소는 선택입니다.',declined:'픽셀 크기를 유지했어요. 목표 용량을 높이거나 다른 사진을 골라보세요.',changed:'목표가 바뀌었어요. 다시 압축해 결과를 확인하세요.',unchanged:'픽셀 크기 유지',resized:'동의한 크기로 픽셀 변경',retained:'원본 그대로 — 원본 메타데이터도 유지됩니다.',removed:'재인코딩 JPEG — 원본 EXIF 메타데이터를 복사하지 않습니다.',saved:'절감',proposal:'제안 크기',first:'최초 목표',target:'10~1000KB 사이의 정수를 입력하세요.',unsupported:'JPEG/JPG만 지원해요. 다른 사진을 골라주세요.',corrupt:'JPEG를 읽을 수 없어요. 손상되지 않은 파일을 골라주세요.',size:'10MB를 초과했어요. 더 작은 JPEG를 골라주세요.',pixels:'20메가픽셀을 초과했어요. 더 작은 JPEG를 골라주세요.',memory:'브라우저가 처리하지 못했어요. 작은 JPEG를 쓰거나 다른 탭을 닫아보세요.',batch:'JPEG 한 장만 골라주세요.'}
+ en:{failed:'Not completed. Check the message below and try again.',ready:'Photo ready. Choose a limit, then compress.',working:'Compressing locally… please keep this tab open.',reading:'Checking your photo…',empty:'Your before & after will appear here.',success:'Within your current limit. Inspect the preview before saving.',original:'Already below the limit. Original JPEG is available unchanged.',offered:'Limit not reached at these dimensions. Resize is optional.',declined:'Pixel size kept. Try a larger size limit, or choose a different photo.',changed:'Limit changed. Compress again to verify the result.',unchanged:'Pixel dimensions unchanged',resized:'Pixel dimensions changed with your consent',retained:'Original unchanged — original metadata retained.',removed:'Re-encoded JPEG — original EXIF metadata not copied.',saved:'smaller',proposal:'Proposed size',first:'First target',target:'Enter a whole number from 10 to 1000KB.',unsupported:'Only JPEG, PNG and WebP photos are supported. Choose another photo.',heic:'This browser can’t read HEIC/HEIF photos. On iPhone, set Settings → Camera → Formats → Most Compatible, or export the photo as JPEG, then try again.',corrupt:'This photo cannot be decoded. Choose a valid, undamaged photo.',size:'This file is over 10MB. Choose a smaller photo.',pixels:'This photo exceeds 20 megapixels. Choose a smaller photo.',memory:'The browser could not process this photo. Try a smaller photo or close other tabs.',batch:'Choose just one photo at a time.'},
+ ko:{failed:'완료하지 못했어요. 아래 안내를 확인하고 다시 시도하세요.',ready:'사진을 확인했어요. 목표 용량을 정하고 압축하세요.',working:'브라우저에서 압축 중이에요… 탭을 유지해 주세요.',reading:'사진 확인 중…',empty:'선택한 사진의 압축 전후를 여기서 확인하세요.',success:'현재 목표 용량 이하예요. 저장 전에 미리보기를 확인하세요.',original:'이미 목표 용량 이하예요. JPEG 원본 그대로 저장할 수 있어요.',offered:'이 픽셀 크기로는 목표에 도달하지 못했어요. 축소는 선택입니다.',declined:'픽셀 크기를 유지했어요. 목표 용량을 높이거나 다른 사진을 골라보세요.',changed:'목표가 바뀌었어요. 다시 압축해 결과를 확인하세요.',unchanged:'픽셀 크기 유지',resized:'동의한 크기로 픽셀 변경',retained:'원본 그대로 — 원본 메타데이터도 유지됩니다.',removed:'재인코딩 JPEG — 원본 EXIF 메타데이터를 복사하지 않습니다.',saved:'절감',proposal:'제안 크기',first:'최초 목표',target:'10~1000KB 사이의 정수를 입력하세요.',unsupported:'JPEG·PNG·WebP 사진만 지원해요. 다른 사진을 골라주세요.',heic:'이 브라우저에서는 HEIC/HEIF 사진을 읽을 수 없어요. 아이폰은 설정 → 카메라 → 포맷 → 높은 호환성을 켜거나, 사진을 JPEG로 내보낸 뒤 다시 시도해 주세요.',corrupt:'사진을 읽을 수 없어요. 손상되지 않은 사진을 골라주세요.',size:'10MB를 초과했어요. 더 작은 사진을 골라주세요.',pixels:'20메가픽셀을 초과했어요. 더 작은 사진을 골라주세요.',memory:'브라우저가 처리하지 못했어요. 작은 사진을 쓰거나 다른 탭을 닫아보세요.',batch:'사진 한 장만 골라주세요.'}
 };

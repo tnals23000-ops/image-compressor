@@ -1,5 +1,5 @@
-import {MAX_BYTES,MAX_PIXELS,jpegDimensions,targetBytes,searchQuality} from './core.js';
-import {ko,messages} from './i18n.js';
+import {MAX_BYTES,MAX_PIXELS,detectFormat,jpegDimensions,pngDimensions,targetBytes,searchQuality} from './core.js';
+import {en,messages} from './i18n.js';
 import {createAnalytics} from './analytics.js';
 const qa=new URLSearchParams(location.search).get('qa')==='1';
 const qaEvents=[];
@@ -8,8 +8,9 @@ if(qa)window.__framefitQA={events:qaEvents};
 let targetKind='100';
 const $=id=>document.getElementById(id);
 const translatable=[...document.querySelectorAll('[data-i18n]')];
-const english=Object.fromEntries(translatable.map(el=>[el.dataset.i18n,el.innerHTML]));
-let language='en',busy=false,photo=null,result=null,offer=null,statusKey='empty',errorKey=null;
+// index.html ships Korean text; keep it as the Korean source so copy cannot drift.
+const korean=Object.fromEntries(translatable.map(el=>[el.dataset.i18n,el.innerHTML]));
+let language='ko',busy=false,photo=null,result=null,offer=null,statusKey='empty',errorKey=null;
 const urls=new Set();
 function url(blob){const value=URL.createObjectURL(blob);urls.add(value);return value;}
 function revoke(value){if(value){URL.revokeObjectURL(value);urls.delete(value);}}
@@ -31,7 +32,7 @@ function render(){
  $('compress').disabled=busy||!photo;
  $('accept-resize').disabled=busy; $('decline-resize').disabled=busy;
  document.querySelector('.workspace').setAttribute('aria-busy',String(busy));
- $('status').textContent=statusKey==='empty'?(language==='ko'?ko.empty:english.empty):message(statusKey);
+ $('status').textContent=message(statusKey);
  $('error').hidden=!errorKey;$('error').textContent=errorKey?message(errorKey):'';
  $('comparison').hidden=!photo;
  if(photo) $('before-stats').textContent=stats(photo.file.size,photo.width,photo.height);
@@ -48,12 +49,37 @@ function render(){
   $('metadata').textContent=message(result.original?'retained':'removed');
  }
 }
+function setLanguage(next){
+ language=next;document.documentElement.lang=next;
+ for(const el of translatable)if(el.id!=='status')el.innerHTML=(next==='ko'?korean:en)[el.dataset.i18n]??korean[el.dataset.i18n];
+ $('language').textContent=next==='ko'?'English':'한국어';$('language').lang=next==='ko'?'en':'ko';
+ $('before').alt=next==='ko'?'원본 사진 미리보기':'Original photo preview';$('after').alt=next==='ko'?'압축 사진 미리보기':'Compressed photo preview';
+ document.title=next==='ko'?'FrameFit — 사진을 목표 용량으로 압축':'FrameFit — Compress a photo to a target size';
+ render();
+}
 function reset(){
  if(busy)return;
  releaseResult();
  if(photo){revoke(photo.url);photo.bitmap.close();photo=null;}
  $('before').removeAttribute('src');$('after').removeAttribute('src');$('file').value='';
  errorKey=null;state('empty');
+}
+// createImageBitmap covers JPEG/PNG/WebP. Safari can decode HEIC in an <img>
+// before it can in createImageBitmap, so that path is tried before giving up.
+async function decode(file){
+ try{return await createImageBitmap(file,{imageOrientation:'from-image'});}
+ catch(bitmapError){
+  const src=URL.createObjectURL(file),img=new Image();
+  try{
+   img.src=src;
+   if(img.decode)await img.decode();else await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+   if(!img.naturalWidth||!img.naturalHeight)throw bitmapError;
+   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw bitmapError;
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);
+   const bitmap=await createImageBitmap(canvas);canvas.width=1;canvas.height=1;return bitmap;
+  }catch{throw bitmapError;}finally{URL.revokeObjectURL(src);}
+ }
 }
 async function load(files){
  if(busy)return;
@@ -63,16 +89,22 @@ async function load(files){
  let bitmap;
  try{
   if(file.size>MAX_BYTES)throw new Error('size');
-  const header=new Uint8Array(await file.arrayBuffer());jpegDimensions(header);
-  try{bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});}catch{throw new Error('corrupt');}
+  const header=new Uint8Array(await file.arrayBuffer());
+  const format=detectFormat(header);
+  if(format==='unknown')throw new Error('unsupported');
+  if(format==='jpeg')jpegDimensions(header);
+  if(format==='png')pngDimensions(header);
+  try{bitmap=await decode(file);}catch{throw new Error(format==='heic'?'heic':'corrupt');}
   if(bitmap.width*bitmap.height>MAX_PIXELS)throw new Error('pixels');
-  photo={file,bitmap,width:bitmap.width,height:bitmap.height,url:url(file),task:null};bitmap=null;
+  photo={file,bitmap,format,width:bitmap.width,height:bitmap.height,url:url(file),task:null};bitmap=null;
   $('before').src=photo.url;errorKey=null;state('ready');
  }catch(error){bitmap?.close();emit('compression_error',{error_code:error.message});failure(error.message);}finally{setBusy(false);}
 }
 function canvasAt(width,height){
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('memory');
+ // JPEG has no alpha: transparent PNG/WebP areas become white instead of black.
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(photo.bitmap,0,0,width,height);
  return canvas;
 }
@@ -84,15 +116,16 @@ async function compress(accepted=null){
  releaseResult();$('after').removeAttribute('src');errorKey=null;setBusy(true);state('working');
  let canvas;const started=performance.now();
  try{
+  // Only an unmodified JPEG keeps the original bytes; PNG/WebP are always re-encoded to JPEG.
+  const original=photo.format==='jpeg'&&!choice&&photo.file.size<=target;
   // First target remains fixed through all retries for this selected photo.
   if(!photo.task){
-   photo.task={id:crypto.randomUUID(),firstLimit:target,firstKind:targetKind,alreadySmall:photo.file.size<=target,downloaded:false};
+   photo.task={id:crypto.randomUUID(),firstLimit:target,firstKind:targetKind,alreadySmall:original,downloaded:false};
    emit('task_start',{size_bucket:photo.file.size<100000?'under100KB':photo.file.size<1000000?'100KB-1MB':'1MB-10MB'});
   }
   if(choice)emit('resize_accept',{resized:true});
   const width=choice?.width||photo.width,height=choice?.height||photo.height;
   let blob,minimumBytes;
-  const original=!choice&&photo.file.size<=target;
   if(original)blob=photo.file;
   else {canvas=canvasAt(width,height);({blob,minimumBytes}=await searchQuality(canvas,target));}
   if(blob&&blob.size<=target){
@@ -130,14 +163,9 @@ $('download').addEventListener('click',()=>{
  const link=document.createElement('a');link.href=result.url;link.download=result.original?'framefit-original.jpg':'framefit-compressed.jpg';
  document.body.append(link);link.click();link.remove();
 });
-$('language').addEventListener('click',()=>{
- language=language==='en'?'ko':'en';document.documentElement.lang=language;
- for(const el of translatable)if(el.id!=='status')el.innerHTML=language==='ko'?ko[el.dataset.i18n]:english[el.dataset.i18n];
- $('language').textContent=language==='en'?'한국어':'English';$('language').lang=language==='en'?'ko':'en';
- $('before').alt=language==='ko'?'원본 사진 미리보기':'Original photo preview';$('after').alt=language==='ko'?'압축 사진 미리보기':'Compressed photo preview';render();
-});
+$('language').addEventListener('click',()=>setLanguage(language==='ko'?'en':'ko'));
 // A restored bfcache document would hold a closed bitmap and revoked URLs.
 // Reload discards any suspended compression callbacks and starts a new task.
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 window.addEventListener('pagehide',()=>{for(const value of urls)URL.revokeObjectURL(value);urls.clear();photo?.bitmap.close();});
-render();
+setLanguage('ko');

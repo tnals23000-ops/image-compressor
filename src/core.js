@@ -1,5 +1,26 @@
 export const MAX_BYTES = 10000000;
 export const MAX_PIXELS = 20000000;
+const HEIC_BRANDS = ['heic','heix','heim','heis','hevc','hevx','hevm','hevs','mif1','msf1'];
+
+// File extensions and MIME types are not trusted: the header decides the decoder path.
+const ascii = (bytes, start, end) => String.fromCharCode(...bytes.slice(start, end));
+export function detectFormat(bytes) {
+  if (bytes.length >= 3 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'jpeg';
+  if (bytes.length >= 8 && bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71 && bytes[4] === 13 && bytes[5] === 10 && bytes[6] === 26 && bytes[7] === 10) return 'png';
+  if (bytes.length >= 12 && ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 12) === 'WEBP') return 'webp';
+  if (bytes.length >= 12 && ascii(bytes, 4, 8) === 'ftyp' && HEIC_BRANDS.includes(ascii(bytes, 8, 12).toLowerCase())) return 'heic';
+  return 'unknown';
+}
+
+// PNG stores width and height as big-endian uint32 inside the IHDR chunk.
+export function pngDimensions(bytes) {
+  if (bytes.length < 24 || ascii(bytes, 12, 16) !== 'IHDR') throw new Error('corrupt');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const width = view.getUint32(16), height = view.getUint32(20);
+  if (!width || !height) throw new Error('corrupt');
+  if (width * height > MAX_PIXELS) throw new Error('pixels');
+  return {width, height};
+}
 
 // Read SOF before asking the browser to allocate decoded pixels.
 export function jpegDimensions(bytes) {
