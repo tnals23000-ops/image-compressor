@@ -41,7 +41,7 @@ export const en={
  faq2:'What happens to metadata?',
  faq2body:'Re-encoded JPEGs do not copy the original EXIF metadata, including location. An already-small JPEG original can be downloaded unchanged: its original metadata stays. Orientation is applied before compression.',
  faq3:'Where does my photo go?',
- faq3body:'This version processes photos in this browser tab. JPEG, PNG and WebP stay local, and HEIC is read only when your browser can decode it. There are no photo uploads, third-party fonts, ads or live analytics. Measurement hooks are inactive by default; developer QA uses memory-only events, not aggregate user analytics. Closing the tab clears the in-memory photo.',
+ faq3body:'This version processes photos in this browser tab. JPEG, PNG and WebP stay local, and HEIC is read only when your browser can decode it. There are no photo uploads and no third-party fonts. Page views are counted with Google Analytics 4, and Google ads may be shown to cover the hosting cost of the free service. Ads never read your photo, and closing the tab clears the in-memory photo.',
  faq4:'Why can’t every photo fit?',
  faq4body:'Detailed images need more bytes. We stop lowering quality at a conservative floor rather than promise a readable result. Choose a larger limit or explicitly accept smaller dimensions. This tool does not crop, validate ID requirements or guarantee a successful submission.',
  contact:'Report a problem (don’t attach private photos)'

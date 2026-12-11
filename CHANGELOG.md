@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.3.1 · 2026-12-11 · 애드센스 준비: CSP 광고 호스트 허용 · "광고 없음" 문구 정비
+
+- Issue #11 / 운영 `HUB-04`. 애드센스 신청 전 허브 사본(`https://handyfultools.com/image-compressor/`)에서 광고가 막히지 않게 한다.
+- **CSP**: `script-src`·`img-src`·`connect-src`에 애드센스·더블클릭·광고 품질(`ep1/ep2.adtrafficquality.google`) 호스트를 덧붙이고, 기존에 없던 **`frame-src`**를 `object-src` 앞에 신설했다(광고 슬롯은 교차 출처 iframe이라 `frame-src`가 없으면 `default-src 'self'`로 막힌다). `'unsafe-inline'`은 넣지 않았고 `object-src`·`base-uri`·`form-action 'none'`은 그대로다. 애드센스 코드(`pub-...`)는 아직 없어 광고는 실제로 붙지 않는다.
+- **문구**: FAQ "사진은 어디로 가나요?"의 "사진 업로드, 외부 폰트, 광고, 실서비스 분석 도구가 없습니다…"를 실제 운영과 맞게 바꿨다 — 사진 업로드·외부 폰트는 없고, 페이지 방문 수는 GA4로 집계하며, **무료 운영을 위한 호스팅 비용을 충당하려고 Google 광고를 게재할 수 있다**. 광고가 사진을 읽지 않고 탭을 닫으면 메모리에서 사라진다는 기존 보장은 유지. 영어 사전(`src/i18n.js` `faq3body`)도 같은 내용으로 수정.
+- 푸터의 `No ads / 광고 없음` 표기를 `Preview · 기능 검증용 미리보기`로 줄였다(허브 사본은 이 푸터 줄을 넣지 않는다).
+- 동작 변경 없음: 사진 처리·압축·저장·계측 코드는 손대지 않았다.
+
+
 ## 0.3.0 · 2026-11-30 · Mobile gallery save (iOS + Android): share sheet first, preview modal fallback
 
 - Issue #7: 사용자가 아이폰에서 공개 프리뷰를 직접 써 보고 "사진첩으로 저장되지 않고 파일(다운로드) 앱으로 빠진다"고 알렸다. 같은 날 추가 지시로 **아이폰·안드로이드 모두 모바일은 사진첩(갤러리) 저장**을 기본으로 하도록 범위를 넓혔다.
