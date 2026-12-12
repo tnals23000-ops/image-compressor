@@ -54,3 +54,18 @@ test('analytics permits only known events and bounded fields, no filenames or EX
  assert.equal(events.length,1);assert.equal(Object.isFrozen(events[0]),true);
  assert.deepEqual(events[0],{name:'download_attempt',task_id:'00000000-0000-4000-8000-000000000000',developer_test:true,first_target_kind:'custom',current_target_kind:'100',first_limit_met:true,current_limit_met:true,target_relaxed:false,primary_eligible:true});
 });
+test('a re-encode larger than the source is replaced by the untouched original', () => {
+ assert.equal(typeof core.pickSmaller,'function','grow guard missing');
+ assert.equal(core.pickSmaller(24306,7028),'original');
+ assert.equal(core.pickSmaller(7028,7028),'original');
+ assert.equal(core.pickSmaller(6857,7028),'candidate');
+ assert.equal(core.pickSmaller(0,7028),'original');
+ assert.equal(core.pickSmaller(NaN,7028),'original');
+});
+test('savings percentage keeps one decimal and is 0 for the kept original', () => {
+ assert.equal(typeof core.savingsPercent,'function','savings helper missing');
+ assert.equal(core.savingsPercent(7028,7028),0);
+ assert.equal(core.savingsPercent(100000,99663),0.3);
+ assert.equal(core.savingsPercent(1000,1),99.9);
+ assert.equal(core.savingsPercent(0,0),0);
+});

@@ -1,4 +1,4 @@
-import {MAX_BYTES,MAX_PIXELS,detectFormat,jpegDimensions,pngDimensions,targetBytes,searchQuality} from './core.js';
+import {MAX_BYTES,MAX_PIXELS,detectFormat,jpegDimensions,pngDimensions,targetBytes,searchQuality,pickSmaller,savingsPercent} from './core.js';
 import {en,messages} from './i18n.js';
 import {createAnalytics} from './analytics.js';
 const qa=new URLSearchParams(location.search).get('qa')==='1';
@@ -44,10 +44,16 @@ function render(){
  $('resize-offer').hidden=!offer;
  if(offer) $('proposed').textContent=`${message('proposal')}: ${offer.width} × ${offer.height} px (${photo.width} × ${photo.height} px →)`;
  if(result){
-  $('saving').textContent=`${(100*(1-result.blob.size/photo.file.size)).toFixed(1)}% ${message('saved')}`;
+  // A kept original is 0% smaller by definition; a re-encode smaller than the
+  // source reports its real saving. A negative number never appears here.
+  $('saving').textContent=result.kept
+   ?`${savingsPercent(photo.file.size,result.blob.size).toFixed(1)}% ${message('saved')} · ${message('keptNote')} (${message('wouldGrow')} ${bytes(result.candidateBytes)})`
+   :`${savingsPercent(photo.file.size,result.blob.size).toFixed(1)}% ${message('saved')}`;
   $('pixel-status').textContent=message(result.resized?'resized':'unchanged');
   $('metadata').textContent=message(result.original?'retained':'removed');
  }
+ // The button names the file that is actually offered: a kept original is not a JPEG.
+ $('download').textContent=result?.kept?message('downloadOriginal'):(language==='ko'?korean:en).download;
 }
 function setLanguage(next){
  language=next;document.documentElement.lang=next;
@@ -126,12 +132,16 @@ async function compress(accepted=null){
   }
   if(choice)emit('resize_accept',{resized:true});
   const width=choice?.width||photo.width,height=choice?.height||photo.height;
-  let blob,minimumBytes;
+  let blob,minimumBytes,candidateBytes=0;
   if(original)blob=photo.file;
   else {canvas=canvasAt(width,height);({blob,minimumBytes}=await searchQuality(canvas,target));}
+  // The tool never hands back a file larger than the one that was chosen: a
+  // re-encode that grows (small or already-optimised PNG/WebP) yields the source.
+  const kept=!original&&!!blob&&pickSmaller(blob.size,photo.file.size)==='original';
+  if(kept){candidateBytes=blob.size;blob=photo.file;}
   if(blob&&blob.size<=target){
-   result={blob,width,height,original,resized:width!==photo.width||height!==photo.height,url:url(blob)};
-   $('after').src=result.url;state(original?'original':'success');
+   result={blob,width:kept?photo.width:width,height:kept?photo.height:height,original:original||kept,kept,candidateBytes,resized:!kept&&(width!==photo.width||height!==photo.height),url:url(blob)};
+   $('after').src=result.url;state(original?'original':kept?'kept':'success');
    emit('compression_success',{first_limit_met:blob.size<=photo.task.firstLimit,current_limit_met:true,resized:result.resized,duration_bucket:performance.now()-started<1000?'under1s':performance.now()-started<=5000?'1-5s':'over5s'});
   }else{
    // Offer math only: do not create a reduced canvas before explicit acceptance.
@@ -161,10 +171,17 @@ function canShareFile(file){
 }
 // result.blob already exists: the File is built without awaiting anything so the share
 // sheet opens inside the click's own call stack (iOS drops the gesture after an await).
+// The type follows the name, because a kept original can still be PNG or WebP.
+const MIME_BY_EXT={jpg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic'};
 function createFile(blob,name){
- try{return new File([blob],name,{type:'image/jpeg'});}catch{return null;}
+ const ext=(name.split('.').pop()||'').toLowerCase();
+ try{return new File([blob],name,{type:MIME_BY_EXT[ext]||blob.type||'image/jpeg'});}catch{return null;}
 }
-function saveName(){return result.original?'framefit-original.jpg':'framefit-compressed.jpg';}
+const EXT={jpeg:'jpg',png:'png',webp:'webp',heic:'heic'};
+function saveName(){
+ if(!result.original)return 'framefit-compressed.jpg';
+ return `framefit-original.${EXT[result.kept?photo.format:'jpeg']||'jpg'}`;
+}
 function downloadFile(name){
  const link=document.createElement('a');
  link.href=result.url;link.download=name;
