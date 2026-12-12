@@ -118,3 +118,18 @@ test('undecodable HEIC and unsupported files get specific guidance, never a sile
  const errors=await page.evaluate(()=>window.__framefitQA.events.filter(event=>event.name==='compression_error').map(event=>event.error_code));
  expect(errors).toEqual(['heic','unsupported']);
 });
+
+test('?lang=en opens in English, keeps the URL shareable and swaps title, description and hreflang',async({page})=>{
+ await page.goto('/?lang=en');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await expect(page.locator('h1')).toContainText('fits the form');
+ await expect(page).toHaveTitle(/compress a photo to a target size/);
+ expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('nothing is uploaded');
+ expect(new URL(page.url()).searchParams.get('lang')).toBe('en');
+ await page.locator('#language').click();
+ await expect(page.locator('html')).toHaveAttribute('lang','ko');
+ await expect(page).toHaveTitle(/사진을 목표 용량으로/);
+ expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('목표 KB');
+ expect(new URL(page.url()).searchParams.get('lang')).toBeNull();
+ await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href','https://handyfultools.com/image-compressor/?lang=en');
+});

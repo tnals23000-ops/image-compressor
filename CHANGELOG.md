@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 0.4.0 · 2026-12-12 · 영문 SEO·공유 미리보기 — 영문 제목·설명, JSON-LD, hreflang, og:image, ?lang=en
+
+- 운영 `HUB-08`(영문 SEO 보강) 중 S002 몫. 지금까지 이 페이지는 한국어 제목·설명만 있어 영어권 검색 결과와 공유 카드에서 `FrameFit — 사진을 목표 용량으로 압축`이 그대로 나왔다. S005·S006과 같은 방식(영문 정적 메타 + 한/영 전환 시 갱신)으로 맞췄다.
+- **정적 메타**: `<title>`을 `FrameFit — compress a photo to a target size in your browser`, `<meta name="description">`을 영어 한 문장으로 바꿨다. 크롤러·공유 봇이 자바스크립트 없이 읽는 값이다. 한국어 사용자는 페이지가 언어를 고르는 즉시 한국어 제목·설명을 다시 받는다(아래).
+- **공유 미리보기**: `og:type`·`og:site_name`·`og:title`·`og:description`·`og:url`·`og:image`(+`width`/`height`/`alt`)·`og:locale`/`og:locale:alternate`, `twitter:card=summary_large_image`와 `twitter:title`/`description`/`image`를 넣었다. 이미지는 허브 `https://handyfultools.com/assets/og-image-compressor.jpg`(1200×630, "2.4 MB → 96 KB" 카드).
+- **구조화 데이터**: `SoftwareApplication` JSON-LD(`applicationCategory: MultimediaApplication`, `offers` 0 USD, `inLanguage: [en, ko]`, `alternateName: FrameFit 이미지 압축기`)를 추가했다.
+- **hreflang**: `en` → `?lang=en`, `ko` → 기본 URL, `x-default` → 기본 URL. 언어별로 실제로 다른 화면이 열리도록 `?lang=en`을 지원한다.
+- **동작**: `setLanguage()`가 제목·설명을 언어에 맞춰 갱신하고, 주소의 `lang` 파라미터를 `history.replaceState`로 맞춘다(영어면 `?lang=en` 유지, 한국어면 제거). 첫 방문 언어는 `?lang=en`이면 영어, 아니면 지금처럼 한국어다. `qa=1` 등 다른 파라미터는 건드리지 않는다.
+- **테스트**: `tests/browser/i18n-format.spec.js`에 `?lang=en` 진입·토글·title/description/hreflang·주소 파라미터 케이스를 추가했다. 이 환경에는 node가 없어 `npm test:browser`를 돌리지 못했고, `src/*.js`·스펙 구문 검사(quickjs)만 통과했다. 라이브 확인은 배포 뒤 채운다.
+- 동작 변경 없음: 사진 처리·압축·저장·계측 경로는 손대지 않았다.
+
 ## 0.3.2 · 2026-12-12 · 원본보다 커지는 결과를 막고 절감률을 실제 수치로 표시
 
 - Issue #13 / 운영 `S002` 정비 후보. 2026-12-11 허브 QA에서 "작은 PNG가 오히려 커지는데 `-245.8% 절감`으로 표시"되는 문제를 확인하고 고쳤다.
