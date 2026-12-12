@@ -10,6 +10,11 @@ const $=id=>document.getElementById(id);
 const translatable=[...document.querySelectorAll('[data-i18n]')];
 // index.html ships Korean text; keep it as the Korean source so copy cannot drift.
 const korean=Object.fromEntries(translatable.map(el=>[el.dataset.i18n,el.innerHTML]));
+// Search embed copy: index.html ships the English title/description so a crawler or a
+// link preview reads the global version, and Korean returns as soon as the page picks a language.
+const seoTitle={ko:'FrameFit — 사진을 목표 용량으로 압축',en:'FrameFit — compress a photo to a target size in your browser'};
+const seoDescription={ko:'사진 한 장을 목표 KB 이하 JPEG로 브라우저에서 압축합니다. 실제 바이트와 픽셀을 비교하고, 원할 때만 크기를 줄입니다.',en:'Shrink a photo to 50, 100 or 200 KB — or any limit you type — in the browser. Real byte sizes are compared, the pixels stay unless you agree, and nothing is uploaded.'};
+const initialLanguage=new URLSearchParams(location.search).get('lang')==='en'?'en':'ko';
 let language='ko',busy=false,photo=null,result=null,offer=null,statusKey='empty',errorKey=null;
 const urls=new Set();
 function url(blob){const value=URL.createObjectURL(blob);urls.add(value);return value;}
@@ -60,7 +65,10 @@ function setLanguage(next){
  for(const el of translatable)if(el.id!=='status')el.innerHTML=(next==='ko'?korean:en)[el.dataset.i18n]??korean[el.dataset.i18n];
  $('language').textContent=next==='ko'?'English':'한국어';$('language').lang=next==='ko'?'en':'ko';
  $('before').alt=next==='ko'?'원본 사진 미리보기':'Original photo preview';$('after').alt=next==='ko'?'압축 사진 미리보기':'Compressed photo preview';
- document.title=next==='ko'?'FrameFit — 사진을 목표 용량으로 압축':'FrameFit — Compress a photo to a target size';
+ document.title=seoTitle[next];
+ document.querySelector('meta[name="description"]')?.setAttribute('content',seoDescription[next]);
+ // Keep ?lang=en shareable so hreflang and a shared link open in the same language.
+ try{const shared=new URL(location.href);if(next==='en')shared.searchParams.set('lang','en');else shared.searchParams.delete('lang');history.replaceState(null,'',shared.pathname+(shared.search||'')+shared.hash);}catch{}
  render();
 }
 function reset(){
@@ -280,4 +288,4 @@ $('language').addEventListener('click',()=>setLanguage(language==='ko'?'en':'ko'
 // Reload discards any suspended compression callbacks and starts a new task.
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 window.addEventListener('pagehide',()=>{for(const value of urls)URL.revokeObjectURL(value);urls.clear();photo?.bitmap.close();});
-setLanguage('ko');
+setLanguage(initialLanguage);
