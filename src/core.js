@@ -69,6 +69,21 @@ export async function searchQuality(canvas, limit) {
   return {blob:best, minimumBytes:minimum.size};
 }
 
+// A re-encode is only a compression when it is smaller than the source. A small
+// or already-optimised PNG/WebP can grow when it becomes JPEG, so the caller keeps
+// the untouched source in that case instead of handing back a bigger file.
+export function pickSmaller(candidateBytes, originalBytes) {
+  if (!Number.isFinite(candidateBytes) || candidateBytes <= 0) return 'original';
+  return candidateBytes < originalBytes ? 'candidate' : 'original';
+}
+
+// Savings as a percentage with one decimal; never negative for the files this
+// tool hands back (the source is the floor). Rounded to 0.1% to match display.
+export function savingsPercent(originalBytes, resultBytes) {
+  if (!originalBytes || !Number.isFinite(resultBytes)) return 0;
+  return Math.round(1000 * (originalBytes - resultBytes) / originalBytes) / 10;
+}
+
 export function targetBytes(value) {
   if (!/^\d+$/.test(String(value))) throw new Error('target');
   const kb = Number(value);
