@@ -1,5 +1,17 @@
 # S002 local verification · 2026-11-30
 
+## 0.3.2 라이브 배포 확인 · 2026-12-12 11:05 KST (이슈 #13, PR #14 병합 `93e51de`)
+
+원본보다 커지는 압축 결과를 막고 절감률을 실제 수치로 표시한 0.3.2가 두 호스트에 반영됐는지, 그리고 작은 PNG·WebP·큰 JPEG 세 경우를 실제 브라우저로 조작해 확인했다.
+
+- **서빙 파일 일치**: Cloudflare Pages 미러 `image-compressor-6bb.pages.dev`와 `handyfultools.com/image-compressor/`(허브 PR #30 반영 뒤) 모두 `src/app.js` md5 `1deea9853c2612e12454c1eddb477b8b`, `src/core.js` `211c0c3c63e42cee4979217b1ad5e4f4`, `src/i18n.js` `f0b8dfc33bb6f022f09dc9369d58fa4f`가 로컬 `main`(`93e51de`)과 같다.
+- **작은 PNG(수정 전 버그 재현 대상)**: 1,200 × 1,200 PNG `7,028 bytes`, 목표 `100 KB` → 결과 `7,028 bytes`. 상태 "원본이 이미 충분히 작아요. 다시 인코딩하면 오히려 커져서 원본을 바이트 그대로 뒀습니다…", 표시 `0.0% 절감 · 원본 유지 (다시 인코딩하면 24,306 bytes · 24.306 KB)`, 버튼 `원본 내려받기 ↓`, `압축 후` 통계도 `7,028 bytes · 1200 × 1200 px`. 내려받은 `framefit-original.png`은 원본과 **md5 동일**(`0edadced7bc52988322096da324f9136`). 수정 전 같은 입력은 `24,306 bytes`에 `-245.8% 절감`이었다.
+- **작은 WebP**: 1,200 × 1,200 WebP `3,724 bytes` → 같은 원본 유지 경로, 파일명 `framefit-original.webp`(md5 동일 `f22e6fe9847913d1933aa753b090aacd`). 영어 UI에서도 `0.0% smaller · original kept (re-encoding would be 23,826 bytes · 23.826 KB)` / `Download original ↓`로 표시됐다.
+- **큰 JPEG(회귀 없음)**: 1,600 × 1,200 JPEG `91,780 bytes`, 목표 `50 KB` → `47,757 bytes`·`48.0% 절감`·버튼 `JPEG 내려받기 ↓`. 3,000 × 2,000 노이즈 JPEG(`5,079,045 bytes`)는 목표 100KB에서 기존처럼 리사이즈 제안이 뜨고, 동의 후에도 하한(`quality 0.35`)으로 목표에 못 미치면 더 작은 크기를 다시 제안한다(수정 전과 같은 동작).
+- **테스트·구문**: `tests/core.test.mjs` 8/8(이 환경에 node가 없어 `core.js`를 quickjs로 실행해 동일 소스·동일 케이스로 검증), `src/*.js` 4개 구문 검사 통과. `npm test`·`npx playwright test`는 실행하지 않았다(node·Chromium 없음).
+- **알려진 배포 특성**: Pages가 `src/*`에 `Cache-Control: public, max-age=14400`을 주므로, 배포 직후 4시간 안에 이미 방문한 브라우저는 예전 모듈을 계속 실행할 수 있다. 이번 확인도 handyfultools.com 쪽 탭이 그 상태여서 www·pages.dev(새 오리진)에서 새 동작을 확인했다. 서버가 내려주는 파일 자체는 새 버전이다.
+
+
 ## 0.3.0 라이브 배포 확인 · 2026-11-30 16:08Z (이슈 #9, PR #8 병합 `17e73b6`)
 
 PR #8 병합(`17e73b64319ff92ce044d230b58da19915dcbfc9`, 16:06:42Z) 뒤 두 호스트가 0.3.0을 서빙하는지 실제 요청과 브라우저로 확인했다.

@@ -10,6 +10,7 @@
 - **문구**: "저장은 항상 JPEG"·"저장한 JPEG"·FAQ1을 "다시 인코딩한 결과가 원본보다 커지면 원본을 그대로 둔다"로 정정(한/영). 픽셀 유지·축소는 여전히 명시적 동의 후에만 한다.
 - **테스트**: `tests/core.test.mjs`에 `pickSmaller`·`savingsPercent` 케이스 2건 추가(원본보다 큰 결과·같은 크기·1바이트 작은 결과·0/NaN·소수 반올림). 이 환경에는 node가 없어 quickjs로 `core.js`를 실행해 **8/8 통과**를 확인했고, `src/*.js` 4개 구문 검사도 통과했다. 라이브 조작 확인은 아래 "배포 확인"에 적는다.
 - 동작 변경 없음: 목표 용량 정책·화질 탐색(`searchQuality`)·리사이즈 제안 흐름·계측 화이트리스트·모바일 저장 경로는 손대지 않았다.
+- **배포 확인(2026-12-12 11:05 KST, 이슈 #13 / PR #14 머지 `93e51de`)**: Cloudflare Pages 미러(`image-compressor-6bb.pages.dev`)·`handyfultools.com/image-compressor/`(허브 PR #30)가 0.3.2를 서빙(`src/app.js` md5 `1deea985`·`src/core.js` `211c0c3c`·`src/i18n.js` `f0b8dfc3`가 로컬 `main`과 일치). 실브라우저 조작 — 1,200 × 1,200 PNG `7,028 bytes` → 결과 `7,028 bytes`(원본 바이트 유지)·상태 "원본이 이미 충분히 작아요…"·`0.0% 절감 · 원본 유지 (다시 인코딩하면 24,306 bytes)`·버튼 `원본 내려받기 ↓`·내려받은 `framefit-original.png` md5가 원본과 동일. 1,200 × 1,200 WebP `3,724 bytes` → `framefit-original.webp`(md5 동일). 1,600 × 1,200 JPEG `91,780 bytes` → 목표 50KB에서 `47,757 bytes`·`48.0% 절감`(기존 압축 경로 무회귀). 상세는 [docs/verification.md](docs/verification.md).
 
 ## 0.3.1 · 2026-12-11 · 애드센스 준비: CSP 광고 호스트 허용 · "광고 없음" 문구 정비
 
